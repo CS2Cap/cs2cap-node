@@ -5,6 +5,7 @@ export * from './AccountAlertsApi';
 export * from './AccountWatchlistApi';
 export * from './AccountWebhooksApi';
 export * from './BidsApi';
+export * from './FeedApi';
 export * from './ForeignExchangeApi';
 export * from './ImagesApi';
 export * from './InventoryApi';

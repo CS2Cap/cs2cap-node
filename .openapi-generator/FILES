@@ -43,6 +43,7 @@ docs/ChildAPIKeyUpdateRequest.md
 docs/CursorPaginationMeta.md
 docs/ErrorResponse.md
 docs/FXRatesResponse.md
+docs/FeedApi.md
 docs/ForeignExchangeApi.md
 docs/ImagesApi.md
 docs/IndicatorDataCoverage.md
@@ -159,6 +160,7 @@ src/apis/AccountAlertsApi.ts
 src/apis/AccountWatchlistApi.ts
 src/apis/AccountWebhooksApi.ts
 src/apis/BidsApi.ts
+src/apis/FeedApi.ts
 src/apis/ForeignExchangeApi.ts
 src/apis/ImagesApi.ts
 src/apis/InventoryApi.ts

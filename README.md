@@ -37,6 +37,27 @@ const response = await api.listItems({ q: "AK-47", rarityName: "Covert", limit: 
 console.log(response);
 ```
 
+## Real-time feeds
+
+`FeedStream` subscribes to the price and bid feeds over Server-Sent Events and yields
+decoded events as they arrive. Requires a Quant-tier key.
+
+```typescript
+import { Configuration, FeedStream } from "cs2cap";
+
+const feed = new FeedStream(new Configuration({ accessToken }));
+
+for await (const event of feed.streamPrices({ providers: ["steam"], itemIds: [17464] })) {
+  for (const item of event.items) {
+    console.log(event.provider, item.itemId, item.change, item.price);
+  }
+}
+```
+
+Use `feed.streamBids({ ... })` for buy-order changes. Leaving the loop closes the
+connection. The feed has no replay buffer, so re-fetch current state from `/prices` or
+`/bids` before reconnecting.
+
 ## Documentation
 
 Full endpoint reference, guides, and tier details are at

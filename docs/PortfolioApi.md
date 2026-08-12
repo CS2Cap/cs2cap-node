@@ -440,7 +440,7 @@ async function example() {
   const body = {
     // string
     portfolioId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-    // string | Target currency code. (optional)
+    // string | Target currency code. Defaults to the portfolio\'s base currency. (optional)
     currency: currency_example,
     // Array<string> | Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers. (optional)
     providers: ...,
@@ -464,7 +464,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **portfolioId** | `string` |  | [Defaults to `undefined`] |
-| **currency** | `string` | Target currency code. | [Optional] [Defaults to `&#39;USD&#39;`] |
+| **currency** | `string` | Target currency code. Defaults to the portfolio\&#39;s base currency. | [Optional] [Defaults to `undefined`] |
 | **providers** | `Array<string>` | Provider keys to include. Repeat to pass multiple, e.g. providers&#x3D;steam&amp;providers&#x3D;skinport. Omit for all providers. | [Optional] |
 
 ### Return type
@@ -528,7 +528,7 @@ async function example() {
     endDate: 2013-10-20,
     // string | Optional lookback in days, e.g. `30d`. Overrides start_date. (optional)
     lookback: lookback_example,
-    // string | Target currency code. (optional)
+    // string | Target currency code. Defaults to the portfolio\'s base currency. (optional)
     currency: currency_example,
     // Array<string> | Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers. (optional)
     providers: ...,
@@ -561,7 +561,7 @@ example().catch(console.error);
 | **startDate** | `Date` | Inclusive UTC start date (YYYY-MM-DD). | [Optional] [Defaults to `undefined`] |
 | **endDate** | `Date` | Inclusive UTC end date (YYYY-MM-DD). Defaults to today. | [Optional] [Defaults to `undefined`] |
 | **lookback** | `string` | Optional lookback in days, e.g. &#x60;30d&#x60;. Overrides start_date. | [Optional] [Defaults to `undefined`] |
-| **currency** | `string` | Target currency code. | [Optional] [Defaults to `&#39;USD&#39;`] |
+| **currency** | `string` | Target currency code. Defaults to the portfolio\&#39;s base currency. | [Optional] [Defaults to `undefined`] |
 | **providers** | `Array<string>` | Provider keys to include. Repeat to pass multiple, e.g. providers&#x3D;steam&amp;providers&#x3D;skinport. Omit for all providers. | [Optional] |
 | **limit** | `number` | Maximum number of daily points to return. | [Optional] [Defaults to `undefined`] |
 | **cursor** | `string` | Opaque cursor from &#x60;pagination.next_cursor&#x60;. | [Optional] [Defaults to `undefined`] |
@@ -601,7 +601,7 @@ example().catch(console.error);
 
 Import Steam Inventory
 
-Import items from the user\&#39;s Steam inventory into a portfolio. Optionally supply &#x60;asset_ids&#x60; to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in &#x60;unresolved&#x60; and are not stored.
+Import items from the user\&#39;s Steam inventory into a portfolio. Optionally supply &#x60;asset_ids&#x60; to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in &#x60;unresolved&#x60; and are not stored. Optionally supply &#x60;prices&#x60; to record a matching \&#39;buy\&#39; transaction (dated today, marketplace \&#39;steam\&#39;) for each newly imported asset, giving imports cost basis.
 
 ### Example
 
@@ -753,7 +753,7 @@ example().catch(console.error);
 
 ## listPortfolios
 
-> PortfolioListResponse listPortfolios()
+> PortfolioListResponse listPortfolios(include)
 
 List Portfolios
 
@@ -776,8 +776,13 @@ async function example() {
   });
   const api = new PortfolioApi(config);
 
+  const body = {
+    // 'value' | Set to \'value\' to include total_value and change_24h_pct per portfolio. (optional)
+    include: include_example,
+  } satisfies ListPortfoliosRequest;
+
   try {
-    const data = await api.listPortfolios();
+    const data = await api.listPortfolios(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -790,7 +795,10 @@ example().catch(console.error);
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **include** | `value` | Set to \&#39;value\&#39; to include total_value and change_24h_pct per portfolio. | [Optional] [Defaults to `undefined`] [Enum: value] |
 
 ### Return type
 

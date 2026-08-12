@@ -53,6 +53,7 @@ export const AllProviders = {
     Skinscom: 'skinscom',
     Skinsmonkey: 'skinsmonkey',
     Skinswap: 'skinswap',
+    SkinswapT: 'skinswap_t',
     Skinvault: 'skinvault',
     Steam: 'steam',
     Swapgg: 'swapgg',

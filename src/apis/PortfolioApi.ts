@@ -89,7 +89,7 @@ export interface DeleteTransactionRequest {
 
 export interface GetPortfolioValueRequest {
     portfolioId: string;
-    currency?: string;
+    currency?: string | null;
     providers?: Array<string> | null;
 }
 
@@ -98,7 +98,7 @@ export interface GetPortfolioValueHistoryRequest {
     startDate?: Date | null;
     endDate?: Date | null;
     lookback?: string | null;
-    currency?: string;
+    currency?: string | null;
     providers?: Array<string> | null;
     limit?: number | null;
     cursor?: string | null;
@@ -112,6 +112,10 @@ export interface ImportSteamInventoryRequest {
 
 export interface ListPortfolioItemsRequest {
     portfolioId: string;
+}
+
+export interface ListPortfoliosRequest {
+    include?: ListPortfoliosIncludeEnum;
 }
 
 export interface ListTransactionsRequest {
@@ -637,7 +641,7 @@ export class PortfolioApi extends runtime.BaseAPI {
     }
 
     /**
-     * Import items from the user\'s Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored.
+     * Import items from the user\'s Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored. Optionally supply `prices` to record a matching \'buy\' transaction (dated today, marketplace \'steam\') for each newly imported asset, giving imports cost basis.
      * Import Steam Inventory
      */
     async importSteamInventoryRaw(requestParameters: ImportSteamInventoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PortfolioImportResult>> {
@@ -648,7 +652,7 @@ export class PortfolioApi extends runtime.BaseAPI {
     }
 
     /**
-     * Import items from the user\'s Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored.
+     * Import items from the user\'s Steam inventory into a portfolio. Optionally supply `asset_ids` to import only specific items. Items already present (by Steam asset ID) are skipped. Items not matched in the CS2C catalog are returned in `unresolved` and are not stored. Optionally supply `prices` to record a matching \'buy\' transaction (dated today, marketplace \'steam\') for each newly imported asset, giving imports cost basis.
      * Import Steam Inventory
      */
     async importSteamInventory(requestParameters: ImportSteamInventoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PortfolioImportResult> {
@@ -714,8 +718,12 @@ export class PortfolioApi extends runtime.BaseAPI {
     /**
      * Creates request options for listPortfolios without sending the request
      */
-    async listPortfoliosRequestOpts(): Promise<runtime.RequestOpts> {
+    async listPortfoliosRequestOpts(requestParameters: ListPortfoliosRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
+
+        if (requestParameters['include'] != null) {
+            queryParameters['include'] = requestParameters['include'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -742,8 +750,8 @@ export class PortfolioApi extends runtime.BaseAPI {
      * List all named portfolios belonging to the authenticated user.
      * List Portfolios
      */
-    async listPortfoliosRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PortfolioListResponse>> {
-        const requestOptions = await this.listPortfoliosRequestOpts();
+    async listPortfoliosRaw(requestParameters: ListPortfoliosRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PortfolioListResponse>> {
+        const requestOptions = await this.listPortfoliosRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => PortfolioListResponseFromJSON(jsonValue));
@@ -753,8 +761,8 @@ export class PortfolioApi extends runtime.BaseAPI {
      * List all named portfolios belonging to the authenticated user.
      * List Portfolios
      */
-    async listPortfolios(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PortfolioListResponse> {
-        const response = await this.listPortfoliosRaw(initOverrides);
+    async listPortfolios(requestParameters: ListPortfoliosRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PortfolioListResponse> {
+        const response = await this.listPortfoliosRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1015,3 +1023,10 @@ export const GetPortfolioValueHistoryBasisEnum = {
     Holdings: 'holdings'
 } as const;
 export type GetPortfolioValueHistoryBasisEnum = typeof GetPortfolioValueHistoryBasisEnum[keyof typeof GetPortfolioValueHistoryBasisEnum];
+/**
+ * @export
+ */
+export const ListPortfoliosIncludeEnum = {
+    Value: 'value'
+} as const;
+export type ListPortfoliosIncludeEnum = typeof ListPortfoliosIncludeEnum[keyof typeof ListPortfoliosIncludeEnum];

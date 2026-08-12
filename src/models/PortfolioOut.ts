@@ -38,6 +38,30 @@ export interface PortfolioOut {
      */
     itemCount: number;
     /**
+     * Portfolio base currency (ISO 4217).
+     * @type {string}
+     * @memberof PortfolioOut
+     */
+    currency?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof PortfolioOut
+     */
+    priceProvider?: string | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof PortfolioOut
+     */
+    totalValue?: number | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof PortfolioOut
+     */
+    change24hPct?: number | null;
+    /**
      * When the portfolio was created.
      * @type {Date}
      * @memberof PortfolioOut
@@ -76,6 +100,10 @@ export function PortfolioOutFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'id': json['id'],
         'name': json['name'],
         'itemCount': json['item_count'],
+        'currency': json['currency'] == null ? undefined : json['currency'],
+        'priceProvider': json['price_provider'] == null ? undefined : json['price_provider'],
+        'totalValue': json['total_value'] == null ? undefined : json['total_value'],
+        'change24hPct': json['change_24h_pct'] == null ? undefined : json['change_24h_pct'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
     };
@@ -95,6 +123,10 @@ export function PortfolioOutToJSONTyped(value?: PortfolioOut | null, ignoreDiscr
         'id': value['id'],
         'name': value['name'],
         'item_count': value['itemCount'],
+        'currency': value['currency'],
+        'price_provider': value['priceProvider'],
+        'total_value': value['totalValue'],
+        'change_24h_pct': value['change24hPct'],
         'created_at': value['createdAt'].toISOString(),
         'updated_at': value['updatedAt'].toISOString(),
     };

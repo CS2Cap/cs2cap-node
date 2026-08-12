@@ -8,6 +8,7 @@ Request body for POST /v1/portfolio/{portfolio_id}/import.
 Name | Type
 ------------ | -------------
 `assetIds` | Array&lt;string&gt;
+`prices` | { [key: string]: number; }
 
 ## Example
 
@@ -17,6 +18,7 @@ import type { PortfolioImportRequest } from 'cs2cap'
 // TODO: Update the object below with actual values
 const example = {
   "assetIds": null,
+  "prices": null,
 } satisfies PortfolioImportRequest
 
 console.log(example)

@@ -10,6 +10,10 @@ Name | Type
 `id` | string
 `name` | string
 `itemCount` | number
+`currency` | string
+`priceProvider` | string
+`totalValue` | number
+`change24hPct` | number
 `createdAt` | Date
 `updatedAt` | Date
 
@@ -23,6 +27,10 @@ const example = {
   "id": null,
   "name": null,
   "itemCount": null,
+  "currency": null,
+  "priceProvider": null,
+  "totalValue": null,
+  "change24hPct": null,
   "createdAt": null,
   "updatedAt": null,
 } satisfies PortfolioOut

@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface MarketTimeWindowMeta {
     /**
-     * Liquidity scoring horizon used for this query. Controls which depletion volume window (24h, 7d, or 30d) feeds the liquidity volume score. Does not affect price change fields, bid/ask values, spread, or trade counts.
+     * Requested liquidity horizon. Liquidity v2 currently normalizes all requests to its canonical 24h score, which smooths confirmed 24h/7d/30d sales evidence.
      * @type {string}
      * @memberof MarketTimeWindowMeta
      */

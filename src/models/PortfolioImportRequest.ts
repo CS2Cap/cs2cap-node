@@ -25,6 +25,12 @@ export interface PortfolioImportRequest {
      * @memberof PortfolioImportRequest
      */
     assetIds?: Array<string> | null;
+    /**
+     * 
+     * @type {{ [key: string]: number; }}
+     * @memberof PortfolioImportRequest
+     */
+    prices?: { [key: string]: number; } | null;
 }
 
 /**
@@ -45,6 +51,7 @@ export function PortfolioImportRequestFromJSONTyped(json: any, ignoreDiscriminat
     return {
         
         'assetIds': json['asset_ids'] == null ? undefined : json['asset_ids'],
+        'prices': json['prices'] == null ? undefined : json['prices'],
     };
 }
 
@@ -60,6 +67,7 @@ export function PortfolioImportRequestToJSONTyped(value?: PortfolioImportRequest
     return {
         
         'asset_ids': value['assetIds'],
+        'prices': value['prices'],
     };
 }
 
