@@ -45,6 +45,12 @@ export interface PricesMeta {
      * @memberof PricesMeta
      */
     providersQueried: Array<string>;
+    /**
+     * Providers in this query whose data is temporarily unavailable, so the response has no rows for them. Empty when every queried provider is available.
+     * @type {Array<string>}
+     * @memberof PricesMeta
+     */
+    unavailableProviders?: Array<string>;
 }
 
 /**
@@ -70,6 +76,7 @@ export function PricesMetaFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'currency': json['currency'],
         'filters': PricesFilterMetaFromJSON(json['filters']),
         'providersQueried': json['providers_queried'],
+        'unavailableProviders': json['unavailable_providers'] == null ? undefined : json['unavailable_providers'],
     };
 }
 
@@ -87,6 +94,7 @@ export function PricesMetaToJSONTyped(value?: PricesMeta | null, ignoreDiscrimin
         'currency': value['currency'],
         'filters': PricesFilterMetaToJSON(value['filters']),
         'providers_queried': value['providersQueried'],
+        'unavailable_providers': value['unavailableProviders'],
     };
 }
 

@@ -24,6 +24,7 @@ import type {
   PortfolioItemOut,
   PortfolioListResponse,
   PortfolioOut,
+  PortfolioPositionsResponse,
   PortfolioRequest,
   PortfolioResponse,
   TransactionCreateRequest,
@@ -50,6 +51,8 @@ import {
     PortfolioListResponseToJSON,
     PortfolioOutFromJSON,
     PortfolioOutToJSON,
+    PortfolioPositionsResponseFromJSON,
+    PortfolioPositionsResponseToJSON,
     PortfolioRequestFromJSON,
     PortfolioRequestToJSON,
     PortfolioResponseFromJSON,
@@ -91,6 +94,7 @@ export interface GetPortfolioValueRequest {
     portfolioId: string;
     currency?: string | null;
     providers?: Array<string> | null;
+    lineItems?: boolean;
 }
 
 export interface GetPortfolioValueHistoryRequest {
@@ -112,6 +116,18 @@ export interface ImportSteamInventoryRequest {
 
 export interface ListPortfolioItemsRequest {
     portfolioId: string;
+    itemId?: number | null;
+    casketId?: string | null;
+}
+
+export interface ListPortfolioPositionsRequest {
+    portfolioId: string;
+    limit?: number;
+    offset?: number;
+    sort?: ListPortfolioPositionsSortEnum;
+    dir?: ListPortfolioPositionsDirEnum;
+    q?: string | null;
+    casketId?: string | null;
 }
 
 export interface ListPortfoliosRequest {
@@ -466,6 +482,10 @@ export class PortfolioApi extends runtime.BaseAPI {
             queryParameters['providers'] = requestParameters['providers'];
         }
 
+        if (requestParameters['lineItems'] != null) {
+            queryParameters['line_items'] = requestParameters['lineItems'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -576,7 +596,7 @@ export class PortfolioApi extends runtime.BaseAPI {
     }
 
     /**
-     * Replay saved-portfolio holdings from the transaction ledger and return daily historical valuation points priced from stored daily market closes. This endpoint is daily-only because portfolio transactions are date-granular.
+     * Return daily historical valuation points for a saved portfolio. Each day\'s holdings are derived from the portfolio\'s recorded transactions and priced at that day\'s market close. This endpoint is daily-only because portfolio transactions are date-granular. Portfolios synced by the browser extension always use the holdings basis, whatever `basis` is requested.
      * Get Portfolio Value History
      */
     async getPortfolioValueHistoryRaw(requestParameters: GetPortfolioValueHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PortfolioHistoryPage>> {
@@ -587,7 +607,7 @@ export class PortfolioApi extends runtime.BaseAPI {
     }
 
     /**
-     * Replay saved-portfolio holdings from the transaction ledger and return daily historical valuation points priced from stored daily market closes. This endpoint is daily-only because portfolio transactions are date-granular.
+     * Return daily historical valuation points for a saved portfolio. Each day\'s holdings are derived from the portfolio\'s recorded transactions and priced at that day\'s market close. This endpoint is daily-only because portfolio transactions are date-granular. Portfolios synced by the browser extension always use the holdings basis, whatever `basis` is requested.
      * Get Portfolio Value History
      */
     async getPortfolioValueHistory(requestParameters: GetPortfolioValueHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PortfolioHistoryPage> {
@@ -673,6 +693,14 @@ export class PortfolioApi extends runtime.BaseAPI {
 
         const queryParameters: any = {};
 
+        if (requestParameters['itemId'] != null) {
+            queryParameters['item_id'] = requestParameters['itemId'];
+        }
+
+        if (requestParameters['casketId'] != null) {
+            queryParameters['casket_id'] = requestParameters['casketId'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -712,6 +740,85 @@ export class PortfolioApi extends runtime.BaseAPI {
      */
     async listPortfolioItems(requestParameters: ListPortfolioItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<PortfolioItemOut>> {
         const response = await this.listPortfolioItemsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for listPortfolioPositions without sending the request
+     */
+    async listPortfolioPositionsRequestOpts(requestParameters: ListPortfolioPositionsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['portfolioId'] == null) {
+            throw new runtime.RequiredError(
+                'portfolioId',
+                'Required parameter "portfolioId" was null or undefined when calling listPortfolioPositions().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['offset'] != null) {
+            queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['sort'] != null) {
+            queryParameters['sort'] = requestParameters['sort'];
+        }
+
+        if (requestParameters['dir'] != null) {
+            queryParameters['dir'] = requestParameters['dir'];
+        }
+
+        if (requestParameters['q'] != null) {
+            queryParameters['q'] = requestParameters['q'];
+        }
+
+        if (requestParameters['casketId'] != null) {
+            queryParameters['casket_id'] = requestParameters['casketId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/portfolio/{portfolio_id}/positions`;
+        urlPath = urlPath.replace(`{${"portfolio_id"}}`, encodeURIComponent(String(requestParameters['portfolioId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Items in a saved portfolio grouped by catalog item, valued at the best ask (honoring the portfolio\'s pinned price provider) and paginated. Each position carries its quantity per storage unit. Totals cover every position matching the filters, not just the page. Positions without price data sort last when sorting by value. All money values are in minor units (e.g. USD cents).
+     * List Portfolio Positions
+     */
+    async listPortfolioPositionsRaw(requestParameters: ListPortfolioPositionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PortfolioPositionsResponse>> {
+        const requestOptions = await this.listPortfolioPositionsRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PortfolioPositionsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Items in a saved portfolio grouped by catalog item, valued at the best ask (honoring the portfolio\'s pinned price provider) and paginated. Each position carries its quantity per storage unit. Totals cover every position matching the filters, not just the page. Positions without price data sort last when sorting by value. All money values are in minor units (e.g. USD cents).
+     * List Portfolio Positions
+     */
+    async listPortfolioPositions(requestParameters: ListPortfolioPositionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PortfolioPositionsResponse> {
+        const response = await this.listPortfolioPositionsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1023,6 +1130,23 @@ export const GetPortfolioValueHistoryBasisEnum = {
     Holdings: 'holdings'
 } as const;
 export type GetPortfolioValueHistoryBasisEnum = typeof GetPortfolioValueHistoryBasisEnum[keyof typeof GetPortfolioValueHistoryBasisEnum];
+/**
+ * @export
+ */
+export const ListPortfolioPositionsSortEnum = {
+    Value: 'value',
+    Name: 'name',
+    Quantity: 'quantity'
+} as const;
+export type ListPortfolioPositionsSortEnum = typeof ListPortfolioPositionsSortEnum[keyof typeof ListPortfolioPositionsSortEnum];
+/**
+ * @export
+ */
+export const ListPortfolioPositionsDirEnum = {
+    Asc: 'asc',
+    Desc: 'desc'
+} as const;
+export type ListPortfolioPositionsDirEnum = typeof ListPortfolioPositionsDirEnum[keyof typeof ListPortfolioPositionsDirEnum];
 /**
  * @export
  */

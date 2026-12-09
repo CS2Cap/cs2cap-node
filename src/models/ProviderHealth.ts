@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ProviderHealth {
     /**
-     * Health or processing status value.
+     * Ingestion health: `up`, `degraded` (some provider jobs failing), `down`, or `unknown` (no recent health data).
      * @type {string}
      * @memberof ProviderHealth
      */

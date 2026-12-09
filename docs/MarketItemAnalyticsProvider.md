@@ -33,21 +33,21 @@ import type { MarketItemAnalyticsProvider } from 'cs2cap'
 // TODO: Update the object below with actual values
 const example = {
   "provider": null,
-  "askUsd": null,
-  "bidUsd": null,
-  "spreadUsd": null,
+  "askUsd": 1.23,
+  "bidUsd": 1.23,
+  "spreadUsd": 1.23,
   "spreadPct": null,
   "askDepth": null,
   "bidDepth": null,
   "volume24h": null,
   "volume7d": null,
-  "totalValue24hUsd": null,
+  "totalValue24hUsd": 1.23,
   "priceRate24h": null,
-  "priceDiff24h": null,
+  "priceDiff24h": 1.23,
   "priceRate7d": null,
-  "priceDiff7d": null,
+  "priceDiff7d": 1.23,
   "priceRate30d": null,
-  "priceDiff30d": null,
+  "priceDiff30d": 1.23,
   "bidAnomaly": null,
 } satisfies MarketItemAnalyticsProvider
 

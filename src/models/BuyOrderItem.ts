@@ -56,7 +56,7 @@ export interface BuyOrderItem {
      */
     highestBidDecimal?: string | null;
     /**
-     * Num bids value.
+     * Number of active buy orders.
      * @type {number}
      * @memberof BuyOrderItem
      */
@@ -73,6 +73,12 @@ export interface BuyOrderItem {
      * @memberof BuyOrderItem
      */
     lastUpdated?: Date | null;
+    /**
+     * `true` when the provider's most recent scan did not include this buy order. The bid shown is the last one observed and may no longer be active.
+     * @type {boolean}
+     * @memberof BuyOrderItem
+     */
+    stale?: boolean;
 }
 
 /**
@@ -106,6 +112,7 @@ export function BuyOrderItemFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'numBids': json['num_bids'],
         'timestamp': json['timestamp'] == null ? undefined : (new Date(json['timestamp'])),
         'lastUpdated': json['last_updated'] == null ? undefined : (new Date(json['last_updated'])),
+        'stale': json['stale'] == null ? undefined : json['stale'],
     };
 }
 
@@ -129,6 +136,7 @@ export function BuyOrderItemToJSONTyped(value?: BuyOrderItem | null, ignoreDiscr
         'num_bids': value['numBids'],
         'timestamp': value['timestamp'] == null ? value['timestamp'] : value['timestamp'].toISOString(),
         'last_updated': value['lastUpdated'] == null ? value['lastUpdated'] : value['lastUpdated'].toISOString(),
+        'stale': value['stale'],
     };
 }
 

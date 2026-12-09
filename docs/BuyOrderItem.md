@@ -16,6 +16,7 @@ Name | Type
 `numBids` | number
 `timestamp` | Date
 `lastUpdated` | Date
+`stale` | boolean
 
 ## Example
 
@@ -29,10 +30,11 @@ const example = {
   "phase": null,
   "provider": null,
   "highestBid": null,
-  "highestBidDecimal": null,
+  "highestBidDecimal": 1.23,
   "numBids": null,
   "timestamp": null,
   "lastUpdated": null,
+  "stale": null,
 } satisfies BuyOrderItem
 
 console.log(example)

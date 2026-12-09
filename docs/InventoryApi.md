@@ -68,8 +68,8 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **401** | Missing or invalid authentication credentials. |  -  |
-| **403** | No linked Steam account. |  -  |
+| **401** | Missing or invalid authentication credentials, or Steam profile does not exist. |  -  |
+| **403** | No linked Steam account or private inventory. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
 | **503** | Steam inventory unavailable. |  -  |
@@ -79,11 +79,11 @@ This endpoint does not need any parameter.
 
 ## getSteamInventoryBySteamId
 
-> SteamInventoryResponse getSteamInventoryBySteamId(steamId)
+> SteamInventoryLookupResponse getSteamInventoryBySteamId(steamId)
 
 Get Steam Inventory by Steam ID
 
-Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. &#x60;76561197964243909&#x60;) or a custom URL name (e.g. &#x60;dadscap&#x60;). Vanity URL resolution requires a Steam Web API key to be configured. No data is persisted.
+Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. &#x60;76561197964243909&#x60;) or a custom URL name (e.g. &#x60;dadscap&#x60;). Includes a profile summary (persona name, avatar) when available. No data is persisted.
 
 ### Example
 
@@ -128,7 +128,7 @@ example().catch(console.error);
 
 ### Return type
 
-[**SteamInventoryResponse**](SteamInventoryResponse.md)
+[**SteamInventoryLookupResponse**](SteamInventoryLookupResponse.md)
 
 ### Authorization
 
@@ -144,8 +144,8 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
-| **401** | Missing or invalid authentication credentials. |  -  |
-| **403** | Authenticated but not permitted to access this resource. |  -  |
+| **401** | Missing or invalid authentication credentials, or Steam profile does not exist. |  -  |
+| **403** | Steam inventory is private. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
 | **400** | Steam ID could not be resolved. |  -  |

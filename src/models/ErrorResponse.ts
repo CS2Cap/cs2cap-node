@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Standard error response payload returned by HTTPException.
+ * Standard error response payload.
  * @export
  * @interface ErrorResponse
  */

@@ -26,11 +26,23 @@ export interface ItemOut {
      */
     itemId?: number | null;
     /**
-     * Canonical Steam market hash name for the item.
+     * 
      * @type {string}
      * @memberof ItemOut
      */
-    marketHashName: string;
+    marketHashName: string | null;
+    /**
+     * Display name; equals market_hash_name for tradable items.
+     * @type {string}
+     * @memberof ItemOut
+     */
+    name: string;
+    /**
+     * Whether the item can be traded. Untradable items have no prices, history or analytics.
+     * @type {boolean}
+     * @memberof ItemOut
+     */
+    tradable?: boolean;
     /**
      * 
      * @type {string}
@@ -176,6 +188,7 @@ export interface ItemOut {
  */
 export function instanceOfItemOut(value: object): value is ItemOut {
     if (!('marketHashName' in value) || value['marketHashName'] === undefined) return false;
+    if (!('name' in value) || value['name'] === undefined) return false;
     return true;
 }
 
@@ -191,6 +204,8 @@ export function ItemOutFromJSONTyped(json: any, ignoreDiscriminator: boolean): I
         
         'itemId': json['item_id'] == null ? undefined : json['item_id'],
         'marketHashName': json['market_hash_name'],
+        'name': json['name'],
+        'tradable': json['tradable'] == null ? undefined : json['tradable'],
         'phase': json['phase'] == null ? undefined : json['phase'],
         'itemType': json['item_type'] == null ? undefined : json['item_type'],
         'itemSubtype': json['item_subtype'] == null ? undefined : json['item_subtype'],
@@ -230,6 +245,8 @@ export function ItemOutToJSONTyped(value?: ItemOut | null, ignoreDiscriminator: 
         
         'item_id': value['itemId'],
         'market_hash_name': value['marketHashName'],
+        'name': value['name'],
+        'tradable': value['tradable'],
         'phase': value['phase'],
         'item_type': value['itemType'],
         'item_subtype': value['itemSubtype'],

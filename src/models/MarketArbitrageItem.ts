@@ -80,7 +80,7 @@ export interface MarketArbitrageItem {
      */
     netProfitUsd: string;
     /**
-     * ISO 8601 UTC timestamp when this record was last ingested or processed.
+     * ISO 8601 UTC timestamp when this data was last refreshed.
      * @type {Date}
      * @memberof MarketArbitrageItem
      */

@@ -15,8 +15,6 @@
 
 /**
  * All available provider keys.
- * 
- * Members are generated from canonical endpoint metadata.
  * @export
  */
 export const AllProviders = {
@@ -34,7 +32,6 @@ export const AllProviders = {
     Dmarket: 'dmarket',
     Dupefi: 'dupefi',
     Ecosteam: 'ecosteam',
-    Gameboost: 'gameboost',
     Haloskins: 'haloskins',
     Itradegg: 'itradegg',
     Lisskins: 'lisskins',
@@ -56,7 +53,6 @@ export const AllProviders = {
     SkinswapT: 'skinswap_t',
     Skinvault: 'skinvault',
     Steam: 'steam',
-    Swapgg: 'swapgg',
     Tradeit: 'tradeit',
     Waxpeer: 'waxpeer',
     Whitemarket: 'whitemarket',

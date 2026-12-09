@@ -32,7 +32,7 @@ export interface MarketItemAnalyticsCoverage {
      */
     providersWithVolume: number;
     /**
-     * Providers with bid side value.
+     * Providers with a bid price.
      * @type {number}
      * @memberof MarketItemAnalyticsCoverage
      */

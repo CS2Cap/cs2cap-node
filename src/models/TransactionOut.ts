@@ -92,6 +92,12 @@ export interface TransactionOut {
      */
     note?: string | null;
     /**
+     * 
+     * @type {string}
+     * @memberof TransactionOut
+     */
+    entryId?: string | null;
+    /**
      * Currency code.
      * @type {string}
      * @memberof TransactionOut
@@ -150,6 +156,7 @@ export function TransactionOutFromJSONTyped(json: any, ignoreDiscriminator: bool
         'marketplace': json['marketplace'] == null ? undefined : json['marketplace'],
         'date': (new Date(json['date'])),
         'note': json['note'] == null ? undefined : json['note'],
+        'entryId': json['entry_id'] == null ? undefined : json['entry_id'],
         'currency': json['currency'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -179,6 +186,7 @@ export function TransactionOutToJSONTyped(value?: TransactionOut | null, ignoreD
         'marketplace': value['marketplace'],
         'date': value['date'].toISOString().substring(0,10),
         'note': value['note'],
+        'entry_id': value['entryId'],
         'currency': value['currency'],
         'created_at': value['createdAt'].toISOString(),
         'updated_at': value['updatedAt'].toISOString(),

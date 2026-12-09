@@ -14,7 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * Cursor pagination metadata for keyset-based endpoints.
+ * Pagination metadata for cursor-paginated endpoints.
  * @export
  * @interface CursorPaginationMeta
  */
@@ -32,7 +32,7 @@ export interface CursorPaginationMeta {
      */
     hasNext: boolean;
     /**
-     * Whether this response was derived from a cursor-aware follow-up request.
+     * Whether this page was requested with a cursor (`false` on the first page).
      * @type {boolean}
      * @memberof CursorPaginationMeta
      */

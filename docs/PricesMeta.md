@@ -10,6 +10,7 @@ Name | Type
 `currency` | string
 `filters` | [PricesFilterMeta](PricesFilterMeta.md)
 `providersQueried` | Array&lt;string&gt;
+`unavailableProviders` | Array&lt;string&gt;
 
 ## Example
 
@@ -21,6 +22,7 @@ const example = {
   "currency": null,
   "filters": null,
   "providersQueried": null,
+  "unavailableProviders": null,
 } satisfies PricesMeta
 
 console.log(example)

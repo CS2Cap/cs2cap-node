@@ -31,7 +31,7 @@ const example = {
   "phase": null,
   "provider": null,
   "interval": null,
-  "closePriceUsd": null,
+  "closePriceUsd": 1.23,
   "momentum": null,
   "volatility": null,
   "volume": null,

@@ -1,7 +1,7 @@
 
 # ErrorResponse
 
-Standard error response payload returned by HTTPException.
+Standard error response payload.
 
 ## Properties
 

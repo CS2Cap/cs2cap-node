@@ -13,6 +13,7 @@ All URIs are relative to *https://api.cs2c.app*
 | [**getPortfolioValueHistory**](PortfolioApi.md#getportfoliovaluehistory) | **GET** /v1/portfolio/{portfolio_id}/history | Get Portfolio Value History |
 | [**importSteamInventory**](PortfolioApi.md#importsteaminventory) | **POST** /v1/portfolio/{portfolio_id}/import | Import Steam Inventory |
 | [**listPortfolioItems**](PortfolioApi.md#listportfolioitems) | **GET** /v1/portfolio/{portfolio_id}/items | List Portfolio Items |
+| [**listPortfolioPositions**](PortfolioApi.md#listportfoliopositions) | **GET** /v1/portfolio/{portfolio_id}/positions | List Portfolio Positions |
 | [**listPortfolios**](PortfolioApi.md#listportfolios) | **GET** /v1/portfolio | List Portfolios |
 | [**listTransactions**](PortfolioApi.md#listtransactions) | **GET** /v1/portfolio/{portfolio_id}/transactions | List Transactions |
 | [**removeItemFromPortfolio**](PortfolioApi.md#removeitemfromportfolio) | **DELETE** /v1/portfolio/{portfolio_id}/items/{entry_id} | Remove Item from Portfolio |
@@ -95,6 +96,7 @@ example().catch(console.error);
 | **403** | Authenticated but not permitted to access this resource. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+| **409** | Portfolio is synced by the browser extension and cannot be edited manually. |  -  |
 | **400** | Missing item identifier. |  -  |
 | **404** | Portfolio or item not found. |  -  |
 
@@ -328,6 +330,7 @@ example().catch(console.error);
 | **403** | Authenticated but not permitted to access this resource. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+| **409** | Portfolio is synced by the browser extension while its Steam account is still paired; unpair the account first. |  -  |
 | **404** | Portfolio not found. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -414,7 +417,7 @@ example().catch(console.error);
 
 ## getPortfolioValue
 
-> PortfolioResponse getPortfolioValue(portfolioId, currency, providers)
+> PortfolioResponse getPortfolioValue(portfolioId, currency, providers, lineItems)
 
 Get Portfolio Value
 
@@ -444,6 +447,8 @@ async function example() {
     currency: currency_example,
     // Array<string> | Provider keys to include. Repeat to pass multiple, e.g. providers=steam&providers=skinport. Omit for all providers. (optional)
     providers: ...,
+    // boolean | Include per-entry `line_items`. Set to false for totals only: `line_items` is returned empty and every total is unchanged. (optional)
+    lineItems: true,
   } satisfies GetPortfolioValueRequest;
 
   try {
@@ -466,6 +471,7 @@ example().catch(console.error);
 | **portfolioId** | `string` |  | [Defaults to `undefined`] |
 | **currency** | `string` | Target currency code. Defaults to the portfolio\&#39;s base currency. | [Optional] [Defaults to `undefined`] |
 | **providers** | `Array<string>` | Provider keys to include. Repeat to pass multiple, e.g. providers&#x3D;steam&amp;providers&#x3D;skinport. Omit for all providers. | [Optional] |
+| **lineItems** | `boolean` | Include per-entry &#x60;line_items&#x60;. Set to false for totals only: &#x60;line_items&#x60; is returned empty and every total is unchanged. | [Optional] [Defaults to `true`] |
 
 ### Return type
 
@@ -500,7 +506,7 @@ example().catch(console.error);
 
 Get Portfolio Value History
 
-Replay saved-portfolio holdings from the transaction ledger and return daily historical valuation points priced from stored daily market closes. This endpoint is daily-only because portfolio transactions are date-granular.
+Return daily historical valuation points for a saved portfolio. Each day\&#39;s holdings are derived from the portfolio\&#39;s recorded transactions and priced at that day\&#39;s market close. This endpoint is daily-only because portfolio transactions are date-granular. Portfolios synced by the browser extension always use the holdings basis, whatever &#x60;basis&#x60; is requested.
 
 ### Example
 
@@ -669,6 +675,7 @@ example().catch(console.error);
 | **403** | No linked Steam account. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+| **409** | Portfolio is synced by the browser extension and cannot be edited manually. |  -  |
 | **404** | Portfolio not found. |  -  |
 | **503** | Steam inventory unavailable. |  -  |
 
@@ -677,7 +684,7 @@ example().catch(console.error);
 
 ## listPortfolioItems
 
-> Array&lt;PortfolioItemOut&gt; listPortfolioItems(portfolioId)
+> Array&lt;PortfolioItemOut&gt; listPortfolioItems(portfolioId, itemId, casketId)
 
 List Portfolio Items
 
@@ -703,6 +710,10 @@ async function example() {
   const body = {
     // string
     portfolioId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // number | Only entries of this catalog item. (optional)
+    itemId: 56,
+    // string | Only entries in this storage unit. Use `inventory` for entries outside any storage unit. (optional)
+    casketId: casketId_example,
   } satisfies ListPortfolioItemsRequest;
 
   try {
@@ -723,10 +734,106 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **portfolioId** | `string` |  | [Defaults to `undefined`] |
+| **itemId** | `number` | Only entries of this catalog item. | [Optional] [Defaults to `undefined`] |
+| **casketId** | `string` | Only entries in this storage unit. Use &#x60;inventory&#x60; for entries outside any storage unit. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
 [**Array&lt;PortfolioItemOut&gt;**](PortfolioItemOut.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **401** | Missing or invalid authentication credentials. |  -  |
+| **403** | Authenticated but not permitted to access this resource. |  -  |
+| **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
+| **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+| **404** | Portfolio not found. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listPortfolioPositions
+
+> PortfolioPositionsResponse listPortfolioPositions(portfolioId, limit, offset, sort, dir, q, casketId)
+
+List Portfolio Positions
+
+Items in a saved portfolio grouped by catalog item, valued at the best ask (honoring the portfolio\&#39;s pinned price provider) and paginated. Each position carries its quantity per storage unit. Totals cover every position matching the filters, not just the page. Positions without price data sort last when sorting by value. All money values are in minor units (e.g. USD cents).
+
+### Example
+
+```ts
+import {
+  Configuration,
+  PortfolioApi,
+} from 'cs2cap';
+import type { ListPortfolioPositionsRequest } from 'cs2cap';
+
+async function example() {
+  console.log("🚀 Testing cs2cap SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: BearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new PortfolioApi(config);
+
+  const body = {
+    // string
+    portfolioId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // number | Positions per page. (optional)
+    limit: 56,
+    // number | Positions to skip. (optional)
+    offset: 56,
+    // 'value' | 'name' | 'quantity' | Sort key. (optional)
+    sort: sort_example,
+    // 'asc' | 'desc' | Sort direction. (optional)
+    dir: dir_example,
+    // string | Case-insensitive substring of the market hash name. (optional)
+    q: q_example,
+    // string | Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit\'s entries (`units` still lists every location). Use `inventory` for entries outside any storage unit. (optional)
+    casketId: casketId_example,
+  } satisfies ListPortfolioPositionsRequest;
+
+  try {
+    const data = await api.listPortfolioPositions(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **portfolioId** | `string` |  | [Defaults to `undefined`] |
+| **limit** | `number` | Positions per page. | [Optional] [Defaults to `50`] |
+| **offset** | `number` | Positions to skip. | [Optional] [Defaults to `0`] |
+| **sort** | `value`, `name`, `quantity` | Sort key. | [Optional] [Defaults to `&#39;value&#39;`] [Enum: value, name, quantity] |
+| **dir** | `asc`, `desc` | Sort direction. | [Optional] [Defaults to `&#39;desc&#39;`] [Enum: asc, desc] |
+| **q** | `string` | Case-insensitive substring of the market hash name. | [Optional] [Defaults to `undefined`] |
+| **casketId** | `string` | Only positions with at least one entry in this storage unit, with quantity, value and totals scoped to that unit\&#39;s entries (&#x60;units&#x60; still lists every location). Use &#x60;inventory&#x60; for entries outside any storage unit. | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+[**PortfolioPositionsResponse**](PortfolioPositionsResponse.md)
 
 ### Authorization
 
@@ -976,6 +1083,7 @@ example().catch(console.error);
 | **403** | Authenticated but not permitted to access this resource. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+| **409** | Portfolio is synced by the browser extension and cannot be edited manually. |  -  |
 | **404** | Portfolio or item not found. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

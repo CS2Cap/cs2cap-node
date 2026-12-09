@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface MarketTimeWindowMeta {
     /**
-     * Requested liquidity horizon. Liquidity v2 currently normalizes all requests to its canonical 24h score, which smooths confirmed 24h/7d/30d sales evidence.
+     * Liquidity scoring horizon. Always `24h`.
      * @type {string}
      * @memberof MarketTimeWindowMeta
      */

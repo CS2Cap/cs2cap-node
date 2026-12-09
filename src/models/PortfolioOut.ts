@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ManagedUnitOut } from './ManagedUnitOut';
+import {
+    ManagedUnitOutFromJSON,
+    ManagedUnitOutFromJSONTyped,
+    ManagedUnitOutToJSON,
+    ManagedUnitOutToJSONTyped,
+} from './ManagedUnitOut';
+
 /**
  * Summary of a saved portfolio.
  * @export
@@ -62,6 +70,36 @@ export interface PortfolioOut {
      */
     change24hPct?: number | null;
     /**
+     * How the portfolio is maintained: 'manual', 'extension' when the browser extension syncs its holdings, or 'steam_public' when they come from the public Steam inventory.
+     * @type {string}
+     * @memberof PortfolioOut
+     */
+    source: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof PortfolioOut
+     */
+    managedSteamid?: string | null;
+    /**
+     * 
+     * @type {Array<ManagedUnitOut>}
+     * @memberof PortfolioOut
+     */
+    managedUnits?: Array<ManagedUnitOut> | null;
+    /**
+     * Portfolio icon shape.
+     * @type {PortfolioOutIconShapeEnum}
+     * @memberof PortfolioOut
+     */
+    iconShape?: PortfolioOutIconShapeEnum;
+    /**
+     * Portfolio icon colour as a chart palette slot, 1-8.
+     * @type {number}
+     * @memberof PortfolioOut
+     */
+    iconColor?: number;
+    /**
      * When the portfolio was created.
      * @type {Date}
      * @memberof PortfolioOut
@@ -75,6 +113,20 @@ export interface PortfolioOut {
     updatedAt: Date;
 }
 
+
+/**
+ * @export
+ */
+export const PortfolioOutIconShapeEnum = {
+    Circle: 'circle',
+    Triangle: 'triangle',
+    Square: 'square',
+    Diamond: 'diamond',
+    Hexagon: 'hexagon'
+} as const;
+export type PortfolioOutIconShapeEnum = typeof PortfolioOutIconShapeEnum[keyof typeof PortfolioOutIconShapeEnum];
+
+
 /**
  * Check if a given object implements the PortfolioOut interface.
  */
@@ -82,6 +134,7 @@ export function instanceOfPortfolioOut(value: object): value is PortfolioOut {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('itemCount' in value) || value['itemCount'] === undefined) return false;
+    if (!('source' in value) || value['source'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined) return false;
     return true;
@@ -104,6 +157,11 @@ export function PortfolioOutFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'priceProvider': json['price_provider'] == null ? undefined : json['price_provider'],
         'totalValue': json['total_value'] == null ? undefined : json['total_value'],
         'change24hPct': json['change_24h_pct'] == null ? undefined : json['change_24h_pct'],
+        'source': json['source'],
+        'managedSteamid': json['managed_steamid'] == null ? undefined : json['managed_steamid'],
+        'managedUnits': json['managed_units'] == null ? undefined : ((json['managed_units'] as Array<any>).map(ManagedUnitOutFromJSON)),
+        'iconShape': json['icon_shape'] == null ? undefined : json['icon_shape'],
+        'iconColor': json['icon_color'] == null ? undefined : json['icon_color'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
     };
@@ -127,6 +185,11 @@ export function PortfolioOutToJSONTyped(value?: PortfolioOut | null, ignoreDiscr
         'price_provider': value['priceProvider'],
         'total_value': value['totalValue'],
         'change_24h_pct': value['change24hPct'],
+        'source': value['source'],
+        'managed_steamid': value['managedSteamid'],
+        'managed_units': value['managedUnits'] == null ? undefined : ((value['managedUnits'] as Array<any>).map(ManagedUnitOutToJSON)),
+        'icon_shape': value['iconShape'],
+        'icon_color': value['iconColor'],
         'created_at': value['createdAt'].toISOString(),
         'updated_at': value['updatedAt'].toISOString(),
     };

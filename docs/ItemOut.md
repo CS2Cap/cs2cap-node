@@ -9,6 +9,8 @@ Name | Type
 ------------ | -------------
 `itemId` | number
 `marketHashName` | string
+`name` | string
+`tradable` | boolean
 `phase` | string
 `itemType` | string
 `itemSubtype` | string
@@ -42,6 +44,8 @@ import type { ItemOut } from 'cs2cap'
 const example = {
   "itemId": null,
   "marketHashName": null,
+  "name": null,
+  "tradable": null,
   "phase": null,
   "itemType": null,
   "itemSubtype": null,

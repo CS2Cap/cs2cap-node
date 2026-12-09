@@ -1,7 +1,7 @@
 
 # CursorPaginationMeta
 
-Cursor pagination metadata for keyset-based endpoints.
+Pagination metadata for cursor-paginated endpoints.
 
 ## Properties
 

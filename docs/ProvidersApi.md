@@ -14,7 +14,7 @@ All URIs are relative to *https://api.cs2c.app*
 
 List Providers
 
-List supported marketplace providers with capability, fee, currency, and health metadata.  Use the optional &#x60;provider&#x60; query parameter to fetch a single provider by key.
+List supported marketplace providers with capability, fee, currency, and health metadata.  The response is an object keyed by each provider\&#39;s display name (for example &#x60;BUFF163&#x60;; the provider key when the name is missing or duplicated). Use the &#x60;key&#x60; field inside each entry as the stable provider identifier.  Use the optional &#x60;provider&#x60; query parameter to fetch a single provider by key.
 
 ### Example
 

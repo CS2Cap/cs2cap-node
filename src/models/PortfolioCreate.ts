@@ -25,7 +25,33 @@ export interface PortfolioCreate {
      * @memberof PortfolioCreate
      */
     name: string;
+    /**
+     * 
+     * @type {PortfolioCreateIconShapeEnum}
+     * @memberof PortfolioCreate
+     */
+    iconShape?: PortfolioCreateIconShapeEnum | null;
+    /**
+     * 
+     * @type {number}
+     * @memberof PortfolioCreate
+     */
+    iconColor?: number | null;
 }
+
+
+/**
+ * @export
+ */
+export const PortfolioCreateIconShapeEnum = {
+    Circle: 'circle',
+    Triangle: 'triangle',
+    Square: 'square',
+    Diamond: 'diamond',
+    Hexagon: 'hexagon'
+} as const;
+export type PortfolioCreateIconShapeEnum = typeof PortfolioCreateIconShapeEnum[keyof typeof PortfolioCreateIconShapeEnum];
+
 
 /**
  * Check if a given object implements the PortfolioCreate interface.
@@ -46,6 +72,8 @@ export function PortfolioCreateFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'name': json['name'],
+        'iconShape': json['icon_shape'] == null ? undefined : json['icon_shape'],
+        'iconColor': json['icon_color'] == null ? undefined : json['icon_color'],
     };
 }
 
@@ -61,6 +89,8 @@ export function PortfolioCreateToJSONTyped(value?: PortfolioCreate | null, ignor
     return {
         
         'name': value['name'],
+        'icon_shape': value['iconShape'],
+        'icon_color': value['iconColor'],
     };
 }
 

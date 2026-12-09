@@ -1,7 +1,7 @@
 
 # AllProviders
 
-All available provider keys.  Members are generated from canonical endpoint metadata.
+All available provider keys.
 
 ## Properties
 

@@ -22,7 +22,7 @@ import {
 } from './SteamInventoryItem';
 
 /**
- * Response envelope for GET /v1/portfolio/steam-inventory.
+ * Response envelope for GET /v1/inventory/steam.
  * @export
  * @interface SteamInventoryResponse
  */

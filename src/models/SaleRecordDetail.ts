@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PlacedStickerInfo } from './PlacedStickerInfo';
+import {
+    PlacedStickerInfoFromJSON,
+    PlacedStickerInfoFromJSONTyped,
+    PlacedStickerInfoToJSON,
+    PlacedStickerInfoToJSONTyped,
+} from './PlacedStickerInfo';
 import type { InspectInfo } from './InspectInfo';
 import {
     InspectInfoFromJSON,
@@ -20,23 +27,16 @@ import {
     InspectInfoToJSON,
     InspectInfoToJSONTyped,
 } from './InspectInfo';
-import type { StickerInfo } from './StickerInfo';
+import type { PlacedCharmInfo } from './PlacedCharmInfo';
 import {
-    StickerInfoFromJSON,
-    StickerInfoFromJSONTyped,
-    StickerInfoToJSON,
-    StickerInfoToJSONTyped,
-} from './StickerInfo';
-import type { CharmInfo } from './CharmInfo';
-import {
-    CharmInfoFromJSON,
-    CharmInfoFromJSONTyped,
-    CharmInfoToJSON,
-    CharmInfoToJSONTyped,
-} from './CharmInfo';
+    PlacedCharmInfoFromJSON,
+    PlacedCharmInfoFromJSONTyped,
+    PlacedCharmInfoToJSON,
+    PlacedCharmInfoToJSONTyped,
+} from './PlacedCharmInfo';
 
 /**
- * Sale record matching CSFloat API response format.
+ * One recorded sale, including float, sticker, charm, and inspect metadata when available.
  * @export
  * @interface SaleRecordDetail
  */
@@ -97,16 +97,16 @@ export interface SaleRecordDetail {
     paintSeed?: number | null;
     /**
      * 
-     * @type {Array<StickerInfo>}
+     * @type {Array<PlacedStickerInfo>}
      * @memberof SaleRecordDetail
      */
-    stickers?: Array<StickerInfo> | null;
+    stickers?: Array<PlacedStickerInfo> | null;
     /**
      * 
-     * @type {Array<CharmInfo>}
+     * @type {Array<PlacedCharmInfo>}
      * @memberof SaleRecordDetail
      */
-    charms?: Array<CharmInfo> | null;
+    charms?: Array<PlacedCharmInfo> | null;
     /**
      * 
      * @type {InspectInfo}
@@ -147,8 +147,8 @@ export function SaleRecordDetailFromJSONTyped(json: any, ignoreDiscriminator: bo
         'phase': json['phase'] == null ? undefined : json['phase'],
         '_float': json['float'] == null ? undefined : json['float'],
         'paintSeed': json['paint_seed'] == null ? undefined : json['paint_seed'],
-        'stickers': json['stickers'] == null ? undefined : ((json['stickers'] as Array<any>).map(StickerInfoFromJSON)),
-        'charms': json['charms'] == null ? undefined : ((json['charms'] as Array<any>).map(CharmInfoFromJSON)),
+        'stickers': json['stickers'] == null ? undefined : ((json['stickers'] as Array<any>).map(PlacedStickerInfoFromJSON)),
+        'charms': json['charms'] == null ? undefined : ((json['charms'] as Array<any>).map(PlacedCharmInfoFromJSON)),
         'inspect': json['inspect'] == null ? undefined : InspectInfoFromJSON(json['inspect']),
     };
 }
@@ -173,8 +173,8 @@ export function SaleRecordDetailToJSONTyped(value?: SaleRecordDetail | null, ign
         'phase': value['phase'],
         'float': value['_float'],
         'paint_seed': value['paintSeed'],
-        'stickers': value['stickers'] == null ? undefined : ((value['stickers'] as Array<any>).map(StickerInfoToJSON)),
-        'charms': value['charms'] == null ? undefined : ((value['charms'] as Array<any>).map(CharmInfoToJSON)),
+        'stickers': value['stickers'] == null ? undefined : ((value['stickers'] as Array<any>).map(PlacedStickerInfoToJSON)),
+        'charms': value['charms'] == null ? undefined : ((value['charms'] as Array<any>).map(PlacedCharmInfoToJSON)),
         'inspect': InspectInfoToJSON(value['inspect']),
     };
 }

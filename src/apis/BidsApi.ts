@@ -17,6 +17,7 @@ import * as runtime from '../runtime';
 import type {
   BatchBidsRequest,
   BatchBidsResponse,
+  BidSnapshotPage,
   BidsResponse,
   BuyOrderProvider,
   ErrorResponse,
@@ -28,6 +29,8 @@ import {
     BatchBidsRequestToJSON,
     BatchBidsResponseFromJSON,
     BatchBidsResponseToJSON,
+    BidSnapshotPageFromJSON,
+    BidSnapshotPageToJSON,
     BidsResponseFromJSON,
     BidsResponseToJSON,
     BuyOrderProviderFromJSON,
@@ -44,6 +47,18 @@ export interface BatchBidLookupRequest {
     batchBidsRequest: BatchBidsRequest;
 }
 
+export interface GetBidHistoryRequest {
+    itemId?: number | null;
+    marketHashName?: string | null;
+    phase?: PhaseName | null;
+    provider?: BuyOrderProvider | null;
+    start?: Date | null;
+    end?: Date | null;
+    currency?: string;
+    limit?: number | null;
+    cursor?: string | null;
+}
+
 export interface ListBidsRequest {
     itemId?: number | null;
     marketHashName?: string | null;
@@ -52,10 +67,12 @@ export interface ListBidsRequest {
     currency?: string;
     limit?: number;
     offset?: number;
+    excludeStale?: boolean;
 }
 
 export interface StreamFullBidsSnapshotRequest {
     providers?: Array<BuyOrderProvider> | null;
+    excludeStale?: boolean;
 }
 
 /**
@@ -121,6 +138,89 @@ export class BidsApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getBidHistory without sending the request
+     */
+    async getBidHistoryRequestOpts(requestParameters: GetBidHistoryRequest): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        if (requestParameters['itemId'] != null) {
+            queryParameters['item_id'] = requestParameters['itemId'];
+        }
+
+        if (requestParameters['marketHashName'] != null) {
+            queryParameters['market_hash_name'] = requestParameters['marketHashName'];
+        }
+
+        if (requestParameters['phase'] != null) {
+            queryParameters['phase'] = requestParameters['phase'];
+        }
+
+        if (requestParameters['provider'] != null) {
+            queryParameters['provider'] = requestParameters['provider'];
+        }
+
+        if (requestParameters['start'] != null) {
+            queryParameters['start'] = (requestParameters['start'] as any).toISOString();
+        }
+
+        if (requestParameters['end'] != null) {
+            queryParameters['end'] = (requestParameters['end'] as any).toISOString();
+        }
+
+        if (requestParameters['currency'] != null) {
+            queryParameters['currency'] = requestParameters['currency'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("BearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/v1/bids/history`;
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return historical buy-order snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular buy-order provider key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 35 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. `highest_bid` is in minor units.   A snapshot is recorded only when the bid or number of bids changes, so each one applies   until the next. No snapshot is recorded when the last bid is removed; use `/v1/bids`   to check whether the item still has one. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/bids/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+     * Get Bid History
+     */
+    async getBidHistoryRaw(requestParameters: GetBidHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BidSnapshotPage>> {
+        const requestOptions = await this.getBidHistoryRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BidSnapshotPageFromJSON(jsonValue));
+    }
+
+    /**
+     * Return historical buy-order snapshots.  Parameters: - Filters: `item_id`, `market_hash_name`, `phase`, `provider` (singular buy-order provider key). - Time window: `start`, `end` (ISO 8601). If `start` is omitted, the   endpoint defaults to the last 35 days of raw history. - `currency`: Quote currency (default `USD`). - `limit`: Items per page. - `cursor`: Opaque cursor from `next_cursor` for the next page.  Response: - `items`: Historical snapshots ordered newest first. `highest_bid` is in minor units.   A snapshot is recorded only when the bid or number of bids changes, so each one applies   until the next. No snapshot is recorded when the last bid is removed; use `/v1/bids`   to check whether the item still has one. - `meta`: Applied filters and time window. - `pagination`: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to `/v1/bids/history`. - `start`/`end` must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - `limit` is capped by your tier.
+     * Get Bid History
+     */
+    async getBidHistory(requestParameters: GetBidHistoryRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BidSnapshotPage> {
+        const response = await this.getBidHistoryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for listBids without sending the request
      */
     async listBidsRequestOpts(requestParameters: ListBidsRequest): Promise<runtime.RequestOpts> {
@@ -154,6 +254,10 @@ export class BidsApi extends runtime.BaseAPI {
             queryParameters['offset'] = requestParameters['offset'];
         }
 
+        if (requestParameters['excludeStale'] != null) {
+            queryParameters['exclude_stale'] = requestParameters['excludeStale'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (this.configuration && this.configuration.accessToken) {
@@ -176,7 +280,7 @@ export class BidsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset`  Behavior: - requesting a provider that does not support buy orders returns `400`  Response: - `meta` with filters and providers queried - flattened per-provider bid rows - offset pagination metadata
+     * Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset` - `exclude_stale` to leave out buy orders missing from the provider\'s most recent scan  Behavior: - requesting a provider that does not support buy orders returns `400` - providers whose data is temporarily unavailable are left out and listed in `meta.unavailable_providers`; `503` only when none are available  Response: - `meta` with filters, providers queried, and unavailable providers - flattened per-provider bid rows - each row carries `stale` - offset pagination metadata
      * List Bids
      */
     async listBidsRaw(requestParameters: ListBidsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BidsResponse>> {
@@ -187,7 +291,7 @@ export class BidsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset`  Behavior: - requesting a provider that does not support buy orders returns `400`  Response: - `meta` with filters and providers queried - flattened per-provider bid rows - offset pagination metadata
+     * Return current highest bids from providers that support buy orders.  Filters: - `item_id` or `market_hash_name` - optional `phase` - `providers` limited to buy-order-capable provider keys - `currency`, `limit`, and `offset` - `exclude_stale` to leave out buy orders missing from the provider\'s most recent scan  Behavior: - requesting a provider that does not support buy orders returns `400` - providers whose data is temporarily unavailable are left out and listed in `meta.unavailable_providers`; `503` only when none are available  Response: - `meta` with filters, providers queried, and unavailable providers - flattened per-provider bid rows - each row carries `stale` - offset pagination metadata
      * List Bids
      */
     async listBids(requestParameters: ListBidsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BidsResponse> {
@@ -203,6 +307,10 @@ export class BidsApi extends runtime.BaseAPI {
 
         if (requestParameters['providers'] != null) {
             queryParameters['providers'] = requestParameters['providers'];
+        }
+
+        if (requestParameters['excludeStale'] != null) {
+            queryParameters['exclude_stale'] = requestParameters['excludeStale'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -227,7 +335,7 @@ export class BidsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+     * Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out buy orders the provider\'s most recent scan did not include - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
      * Stream Full Bids Snapshot
      */
     async streamFullBidsSnapshotRaw(requestParameters: StreamFullBidsSnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
@@ -242,7 +350,7 @@ export class BidsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+     * Return the full live bids snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional `providers` filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in `X-Snapshot-Unavailable-Providers`; `503` only when none are available - optional `exclude_stale` filter leaves out buy orders the provider\'s most recent scan did not include - fixed USD output - `highest_bid` values are returned in USD minor units - one JSON object per line using the `BuyOrderItem` field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
      * Stream Full Bids Snapshot
      */
     async streamFullBidsSnapshot(requestParameters: StreamFullBidsSnapshotRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {

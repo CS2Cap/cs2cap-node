@@ -15,7 +15,7 @@ All URIs are relative to *https://api.cs2c.app*
 
 Get Item Catalog Metadata
 
-Return catalog counts and filter option values for frontend search controls.
+Return the catalog item count and the available values for each &#x60;/v1/items&#x60; filter.
 
 ### Example
 
@@ -78,11 +78,11 @@ This endpoint does not need any parameter.
 
 ## listItems
 
-> ItemsPaginatedResponseItemOut listItems(q, itemId, marketHashName, itemType, itemSubtype, weaponType, baseName, skinName, wearName, phase, collection, crates, rarityName, rarityColor, styleName, isStattrak, isSouvenir, limit, offset)
+> ItemsPaginatedResponseItemOut listItems(onlyTradable, q, itemId, marketHashName, itemType, itemSubtype, weaponType, baseName, skinName, wearName, phase, collection, crates, rarityName, rarityColor, styleName, isStattrak, isSouvenir, limit, offset)
 
 List Items
 
-Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as &#x60;item_type&#x60;, &#x60;collection&#x60;, &#x60;rarity_name&#x60;, and &#x60;phase&#x60; - &#x60;q&#x60; for case-insensitive substring search on &#x60;market_hash_name&#x60; - &#x60;item_id&#x60; for direct lookup  Result limiting: - provide &#x60;limit&#x60; to cap the number of returned items (still tier-capped, endpoint max 1000) - omit &#x60;limit&#x60; to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional &#x60;supply&#x60; values when available  Use this endpoint to resolve canonical &#x60;item_id&#x60; values before calling prices, bids, sales, or market analytics.
+Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as &#x60;item_type&#x60;, &#x60;collection&#x60;, &#x60;rarity_name&#x60;, and &#x60;phase&#x60; - &#x60;q&#x60; for case-insensitive substring search on the display name - &#x60;item_id&#x60; for direct lookup  Result limiting: - provide &#x60;limit&#x60; to cap the number of returned items (still tier-capped, endpoint max 1000) - omit &#x60;limit&#x60; to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional &#x60;supply&#x60; values when available  Use this endpoint to resolve canonical &#x60;item_id&#x60; values before calling prices, bids, sales, or market analytics.
 
 ### Example
 
@@ -102,6 +102,8 @@ async function example() {
   const api = new ItemsApi(config);
 
   const body = {
+    // boolean | Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones. (optional)
+    onlyTradable: true,
     // string | Search by name substring (case-insensitive) (optional)
     q: q_example,
     // number | Exact item ID match (optional)
@@ -110,7 +112,7 @@ async function example() {
     marketHashName: marketHashName_example,
     // string | Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool. (optional)
     itemType: itemType_example,
-    // string | Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key). (optional)
+    // string | Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases. (optional)
     itemSubtype: itemSubtype_example,
     // string | Exact weapon type match (case-insensitive) (optional)
     weaponType: weaponType_example,
@@ -159,11 +161,12 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
+| **onlyTradable** | `boolean` | Return only tradable items (default). Set false to include every item in the game, with market_hash_name null for untradable ones. | [Optional] [Defaults to `true`] |
 | **q** | `string` | Search by name substring (case-insensitive) | [Optional] [Defaults to `undefined`] |
 | **itemId** | `number` | Exact item ID match | [Optional] [Defaults to `undefined`] |
 | **marketHashName** | `string` | Exact market hash name match (case-insensitive) | [Optional] [Defaults to `undefined`] |
 | **itemType** | `string` | Exact item type match (case-insensitive). Options: Weapon, Sticker, Sticker Slab, Graffiti, Charm, Crate, Music Kit, Patch, Collectible, Agent, Key, Tool. | [Optional] [Defaults to `undefined`] |
-| **itemSubtype** | `string` | Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Autograph, Team, Capsule Key). | [Optional] [Defaults to `undefined`] |
+| **itemSubtype** | `string` | Exact item subtype match (case-insensitive). Options depend on item_type (for example Equipment, Gloves, Rifles, Player Autograph, Team Logo, Tournament, Capsule Key). Legacy spellings Team, Event and Autograph are accepted as aliases. | [Optional] [Defaults to `undefined`] |
 | **weaponType** | `string` | Exact weapon type match (case-insensitive) | [Optional] [Defaults to `undefined`] |
 | **baseName** | `string` | Exact base name match (case-insensitive) | [Optional] [Defaults to `undefined`] |
 | **skinName** | `string` | Exact skin name match (case-insensitive) | [Optional] [Defaults to `undefined`] |

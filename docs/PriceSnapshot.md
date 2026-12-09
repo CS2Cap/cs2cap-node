@@ -15,6 +15,7 @@ Name | Type
 `price` | number
 `currency` | string
 `quantity` | number
+`delistedAt` | Date
 
 ## Example
 
@@ -31,6 +32,7 @@ const example = {
   "price": null,
   "currency": null,
   "quantity": null,
+  "delistedAt": null,
 } satisfies PriceSnapshot
 
 console.log(example)

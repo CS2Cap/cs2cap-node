@@ -36,6 +36,12 @@ export interface MarketItemAnalyticsSummary {
      * @type {string}
      * @memberof MarketItemAnalyticsSummary
      */
+    referencePriceUsd?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof MarketItemAnalyticsSummary
+     */
     bestBidUsd?: string | null;
     /**
      * 
@@ -85,6 +91,12 @@ export interface MarketItemAnalyticsSummary {
      * @memberof MarketItemAnalyticsSummary
      */
     priceDiff24h?: string | null;
+    /**
+     * Whether the 24-hour change is corroborated in direction and magnitude across multiple marketplaces. When `false`, treat the 24h change as unconfirmed.
+     * @type {boolean}
+     * @memberof MarketItemAnalyticsSummary
+     */
+    priceChangeConfirmed24h?: boolean;
     /**
      * 
      * @type {number}
@@ -201,6 +213,7 @@ export function MarketItemAnalyticsSummaryFromJSONTyped(json: any, ignoreDiscrim
         
         'providerCount': json['provider_count'],
         'bestAskUsd': json['best_ask_usd'] == null ? undefined : json['best_ask_usd'],
+        'referencePriceUsd': json['reference_price_usd'] == null ? undefined : json['reference_price_usd'],
         'bestBidUsd': json['best_bid_usd'] == null ? undefined : json['best_bid_usd'],
         'avgSpreadPct': json['avg_spread_pct'] == null ? undefined : json['avg_spread_pct'],
         'totalVolume24h': json['total_volume_24h'],
@@ -210,6 +223,7 @@ export function MarketItemAnalyticsSummaryFromJSONTyped(json: any, ignoreDiscrim
         'marketcap': json['marketcap'] == null ? undefined : json['marketcap'],
         'priceRate24h': json['price_rate_24h'] == null ? undefined : json['price_rate_24h'],
         'priceDiff24h': json['price_diff_24h'] == null ? undefined : json['price_diff_24h'],
+        'priceChangeConfirmed24h': json['price_change_confirmed_24h'] == null ? undefined : json['price_change_confirmed_24h'],
         'priceRate7d': json['price_rate_7d'] == null ? undefined : json['price_rate_7d'],
         'priceDiff7d': json['price_diff_7d'] == null ? undefined : json['price_diff_7d'],
         'priceRate30d': json['price_rate_30d'] == null ? undefined : json['price_rate_30d'],
@@ -241,6 +255,7 @@ export function MarketItemAnalyticsSummaryToJSONTyped(value?: MarketItemAnalytic
         
         'provider_count': value['providerCount'],
         'best_ask_usd': value['bestAskUsd'],
+        'reference_price_usd': value['referencePriceUsd'],
         'best_bid_usd': value['bestBidUsd'],
         'avg_spread_pct': value['avgSpreadPct'],
         'total_volume_24h': value['totalVolume24h'],
@@ -250,6 +265,7 @@ export function MarketItemAnalyticsSummaryToJSONTyped(value?: MarketItemAnalytic
         'marketcap': value['marketcap'],
         'price_rate_24h': value['priceRate24h'],
         'price_diff_24h': value['priceDiff24h'],
+        'price_change_confirmed_24h': value['priceChangeConfirmed24h'],
         'price_rate_7d': value['priceRate7d'],
         'price_diff_7d': value['priceDiff7d'],
         'price_rate_30d': value['priceRate30d'],

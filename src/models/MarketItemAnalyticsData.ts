@@ -60,19 +60,19 @@ export interface MarketItemAnalyticsData {
      */
     phase?: string | null;
     /**
-     * Summary value.
+     * Item-level summary; the same fields `/v1/market/items` returns per item.
      * @type {MarketItemAnalyticsSummary}
      * @memberof MarketItemAnalyticsData
      */
     summary: MarketItemAnalyticsSummary;
     /**
-     * Providers value.
+     * Per-provider price, depth, and volume metrics.
      * @type {Array<MarketItemAnalyticsProvider>}
      * @memberof MarketItemAnalyticsData
      */
     providers: Array<MarketItemAnalyticsProvider>;
     /**
-     * Coverage value.
+     * Counts of providers that contributed each kind of data.
      * @type {MarketItemAnalyticsCoverage}
      * @memberof MarketItemAnalyticsData
      */

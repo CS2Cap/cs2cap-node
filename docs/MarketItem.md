@@ -18,6 +18,7 @@ Name | Type
 `url` | string
 `timestamp` | Date
 `lastUpdated` | Date
+`stale` | boolean
 
 ## Example
 
@@ -31,12 +32,13 @@ const example = {
   "marketHashName": null,
   "phase": null,
   "lowestAsk": null,
-  "lowestAskDecimal": null,
+  "lowestAskDecimal": 1.23,
   "quantity": null,
   "link": null,
   "url": null,
   "timestamp": null,
   "lastUpdated": null,
+  "stale": null,
 } satisfies MarketItem
 
 console.log(example)

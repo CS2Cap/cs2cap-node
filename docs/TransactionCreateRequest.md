@@ -7,6 +7,7 @@ Request body for adding a transaction to a portfolio.
 
 Name | Type
 ------------ | -------------
+`entryId` | string
 `itemId` | number
 `marketHashName` | string
 `phase` | string
@@ -27,6 +28,7 @@ import type { TransactionCreateRequest } from 'cs2cap'
 
 // TODO: Update the object below with actual values
 const example = {
+  "entryId": null,
   "itemId": null,
   "marketHashName": null,
   "phase": null,

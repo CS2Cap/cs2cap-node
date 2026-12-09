@@ -80,43 +80,43 @@ export interface MarketIndicatorsItemData {
      */
     provider: string;
     /**
-     * Interval value.
+     * Candle interval used for indicator computation.
      * @type {string}
      * @memberof MarketIndicatorsItemData
      */
     interval: string;
     /**
-     * USD-denominated value for close price.
+     * Latest composite close price as a decimal string in major units of the requested `currency`. Despite the `_usd` suffix, it is USD only when `currency=USD`.
      * @type {string}
      * @memberof MarketIndicatorsItemData
      */
     closePriceUsd: string;
     /**
-     * Momentum value.
+     * Momentum indicators. Price-level values (SMA, EMA, Bollinger Bands) are in major units of the requested `currency`; RSI is 0-100.
      * @type {IndicatorMomentum}
      * @memberof MarketIndicatorsItemData
      */
     momentum: IndicatorMomentum;
     /**
-     * Volatility value.
+     * Volatility indicators. ATR and Keltner Channels are in major units of the requested `currency`.
      * @type {IndicatorVolatility}
      * @memberof MarketIndicatorsItemData
      */
     volatility: IndicatorVolatility;
     /**
-     * Volume value.
+     * Volume indicators. VWAP is in major units of the requested `currency`.
      * @type {IndicatorVolume}
      * @memberof MarketIndicatorsItemData
      */
     volume: IndicatorVolume;
     /**
-     * Signals value.
+     * Signal labels derived from the indicators.
      * @type {IndicatorSignals}
      * @memberof MarketIndicatorsItemData
      */
     signals: IndicatorSignals;
     /**
-     * Coverage value.
+     * How many candles were available and which indicators they support.
      * @type {IndicatorDataCoverage}
      * @memberof MarketIndicatorsItemData
      */

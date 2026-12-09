@@ -52,7 +52,7 @@ export interface MarketIndicatorsMeta {
      */
     window?: MarketTimeWindowMeta | null;
     /**
-     * Interval value.
+     * Candle interval used for indicator computation.
      * @type {string}
      * @memberof MarketIndicatorsMeta
      */

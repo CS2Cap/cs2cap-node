@@ -14,6 +14,11 @@ Name | Type
 `priceProvider` | string
 `totalValue` | number
 `change24hPct` | number
+`source` | string
+`managedSteamid` | string
+`managedUnits` | [Array&lt;ManagedUnitOut&gt;](ManagedUnitOut.md)
+`iconShape` | string
+`iconColor` | number
 `createdAt` | Date
 `updatedAt` | Date
 
@@ -31,6 +36,11 @@ const example = {
   "priceProvider": null,
   "totalValue": null,
   "change24hPct": null,
+  "source": null,
+  "managedSteamid": null,
+  "managedUnits": null,
+  "iconShape": null,
+  "iconColor": null,
   "createdAt": null,
   "updatedAt": null,
 } satisfies PortfolioOut

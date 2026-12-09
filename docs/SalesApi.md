@@ -14,7 +14,7 @@ All URIs are relative to *https://api.cs2c.app*
 
 List Recent Sales
 
-Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - &#x60;item_id&#x60; — restrict to one catalog item (its canonical market_hash_name and phase are used) - &#x60;market_hash_name&#x60; (+ optional &#x60;phase&#x60;) — restrict to one item by name - &#x60;min_float&#x60; / &#x60;max_float&#x60; — restrict to a float-value range - &#x60;paint_seed&#x60; — restrict to an exact paint seed - &#x60;stickers&#x60; — restrict to sales containing every requested sticker name - &#x60;charms&#x60; — restrict to sales containing one requested charm name - &#x60;providers&#x60; — restrict to specific sales-capable provider keys - &#x60;currency&#x60; — convert values to the target currency  Pagination: - &#x60;limit&#x60; sets the page size (max 100 for Pro, 1000 for Quant) - pass &#x60;cursor&#x60; from the previous response\&#39;s &#x60;pagination.next_cursor&#x60; to page through results; &#x60;pagination.total&#x60; is &#x60;-1&#x60; (count intentionally skipped)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
+Return recent sales across providers with recent-sales support, newest first.  With no filters, returns the global recent-sales feed ordered by sale time (most recent first). Optional filters narrow the results: - &#x60;item_id&#x60; — restrict to one catalog item (its canonical market_hash_name and phase are used) - &#x60;market_hash_name&#x60; (+ optional &#x60;phase&#x60;) — restrict to one item by name - &#x60;min_float&#x60; / &#x60;max_float&#x60; — restrict to a float-value range - &#x60;paint_seed&#x60; — restrict to an exact paint seed - &#x60;stickers&#x60; — restrict to sales containing every requested sticker name - &#x60;charms&#x60; — restrict to sales containing one requested charm name - &#x60;providers&#x60; — restrict to specific sales-capable provider keys - &#x60;currency&#x60; — convert values to the target currency  Pagination: - &#x60;limit&#x60; sets the page size (max 100 for Pro, 1000 for Quant) - pass &#x60;cursor&#x60; from the previous response\&#39;s &#x60;pagination.next_cursor&#x60; to page through results; &#x60;pagination.total&#x60; is always &#x60;-1&#x60; (no total count is computed)  Behavior: - recent-sales data refreshes roughly once every 24 hours, so results may be up to a day old  Response: - request metadata, providers queried, and a cursor pagination footer - sales records with sticker, charm, and inspect metadata when available
 
 ### Example
 
@@ -56,7 +56,7 @@ async function example() {
     currency: currency_example,
     // number | Maximum number of results to return. Defaults to the effective tier cap. (optional)
     limit: 56,
-    // string | Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek. (optional)
+    // string | Pagination cursor. Use `next_cursor` from the previous response to fetch the next page. (optional)
     cursor: cursor_example,
   } satisfies ListRecentSalesRequest;
 
@@ -88,7 +88,7 @@ example().catch(console.error);
 | **charms** | `string` | Charm/keychain name to require on returned sales. Only one &#x60;charms&#x60; value is allowed. | [Optional] [Defaults to `undefined`] |
 | **currency** | `string` | Target currency. Any ISO 4217 code supported by &#x60;/v1/fx&#x60; (see &#x60;/v1/fx&#x60; for the full list). Invalid codes return a 422 validation error. | [Optional] [Defaults to `&#39;USD&#39;`] |
 | **limit** | `number` | Maximum number of results to return. Defaults to the effective tier cap. | [Optional] [Defaults to `undefined`] |
-| **cursor** | `string` | Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek. | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` | Pagination cursor. Use &#x60;next_cursor&#x60; from the previous response to fetch the next page. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -112,7 +112,7 @@ example().catch(console.error);
 | **403** | Authenticated but not permitted to access this resource. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
-| **400** | Invalid cursor or unsupported provider selection. |  -  |
+| **400** | Invalid cursor, unsupported provider selection, &#x60;min_float&#x60; greater than &#x60;max_float&#x60;, an empty &#x60;stickers&#x60; or &#x60;charms&#x60; value, or more than one &#x60;charms&#x60; value. |  -  |
 | **404** | The requested item could not be resolved. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

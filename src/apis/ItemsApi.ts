@@ -32,6 +32,7 @@ import {
 } from '../models/index';
 
 export interface ListItemsRequest {
+    onlyTradable?: boolean;
     q?: string | null;
     itemId?: number | null;
     marketHashName?: string | null;
@@ -86,7 +87,7 @@ export class ItemsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return catalog counts and filter option values for frontend search controls.
+     * Return the catalog item count and the available values for each `/v1/items` filter.
      * Get Item Catalog Metadata
      */
     async getItemCatalogMetadataRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ItemsMetadataResponse>> {
@@ -97,7 +98,7 @@ export class ItemsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Return catalog counts and filter option values for frontend search controls.
+     * Return the catalog item count and the available values for each `/v1/items` filter.
      * Get Item Catalog Metadata
      */
     async getItemCatalogMetadata(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ItemsMetadataResponse> {
@@ -110,6 +111,10 @@ export class ItemsApi extends runtime.BaseAPI {
      */
     async listItemsRequestOpts(requestParameters: ListItemsRequest): Promise<runtime.RequestOpts> {
         const queryParameters: any = {};
+
+        if (requestParameters['onlyTradable'] != null) {
+            queryParameters['only_tradable'] = requestParameters['onlyTradable'];
+        }
 
         if (requestParameters['q'] != null) {
             queryParameters['q'] = requestParameters['q'];
@@ -209,7 +214,7 @@ export class ItemsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on `market_hash_name` - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
+     * Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on the display name - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
      * List Items
      */
     async listItemsRaw(requestParameters: ListItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ItemsPaginatedResponseItemOut>> {
@@ -220,7 +225,7 @@ export class ItemsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on `market_hash_name` - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
+     * Search the normalized CS2 item catalog with exact-match metadata filters and simple result limiting.  Filters: - exact catalog fields such as `item_type`, `collection`, `rarity_name`, and `phase` - `q` for case-insensitive substring search on the display name - `item_id` for direct lookup  Result limiting: - provide `limit` to cap the number of returned items (still tier-capped, endpoint max 1000) - omit `limit` to return all matched items in one response, for any tier  Response: - item records with canonical identifiers and item metadata - optional `supply` values when available  Use this endpoint to resolve canonical `item_id` values before calling prices, bids, sales, or market analytics.
      * List Items
      */
     async listItems(requestParameters: ListItemsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ItemsPaginatedResponseItemOut> {

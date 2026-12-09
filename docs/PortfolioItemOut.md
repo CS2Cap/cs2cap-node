@@ -14,11 +14,13 @@ Name | Type
 `quantity` | number
 `source` | string
 `steamAssetid` | string
+`gcItemId` | string
+`casketId` | string
 `floatValue` | number
 `paintSeed` | number
 `inspectLink` | string
 `nameTag` | string
-`stickers` | [Array&lt;StickerInfo&gt;](StickerInfo.md)
+`stickers` | [Array&lt;PlacedStickerInfo&gt;](PlacedStickerInfo.md)
 `charms` | [Array&lt;CharmInfo&gt;](CharmInfo.md)
 `createdAt` | Date
 
@@ -36,6 +38,8 @@ const example = {
   "quantity": null,
   "source": null,
   "steamAssetid": null,
+  "gcItemId": null,
+  "casketId": null,
   "floatValue": null,
   "paintSeed": null,
   "inspectLink": null,

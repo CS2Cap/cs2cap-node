@@ -34,7 +34,7 @@ async function example() {
   const api = new ImagesApi(config);
 
   const body = {
-    // 'png' | 'webp' | Image URL format. Defaults to png; webp rewrites .png URL suffixes. (optional)
+    // 'png' | 'webp' | Image URL format: `png` (default) or `webp` for WebP versions of the same images. (optional)
     format: format_example,
   } satisfies ListGameImagesRequest;
 
@@ -55,7 +55,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **format** | `png`, `webp` | Image URL format. Defaults to png; webp rewrites .png URL suffixes. | [Optional] [Defaults to `&#39;png&#39;`] [Enum: png, webp] |
+| **format** | `png`, `webp` | Image URL format: &#x60;png&#x60; (default) or &#x60;webp&#x60; for WebP versions of the same images. | [Optional] [Defaults to `&#39;png&#39;`] [Enum: png, webp] |
 
 ### Return type
 
@@ -79,6 +79,7 @@ example().catch(console.error);
 | **403** | Authenticated but not permitted to access this resource. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
+| **503** | The image directory is temporarily unavailable; retry shortly. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

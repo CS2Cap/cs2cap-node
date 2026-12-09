@@ -26,7 +26,7 @@ export interface BatchPricesMeta {
      */
     currency: string;
     /**
-     * Number of item IDs in the request.
+     * Number of lookups in the request: `item_ids` plus `market_hash_names`, before de-duplication.
      * @type {number}
      * @memberof BatchPricesMeta
      */

@@ -13,6 +13,7 @@ Name | Type
 `numBids` | number
 `timestamp` | Date
 `lastUpdated` | Date
+`stale` | boolean
 
 ## Example
 
@@ -23,10 +24,11 @@ import type { BatchBidQuote } from 'cs2cap'
 const example = {
   "provider": null,
   "highestBid": null,
-  "highestBidDecimal": null,
+  "highestBidDecimal": 1.23,
   "numBids": null,
   "timestamp": null,
   "lastUpdated": null,
+  "stale": null,
 } satisfies BatchBidQuote
 
 console.log(example)

@@ -11,6 +11,7 @@ Name | Type
 `marketHashNames` | Array&lt;string&gt;
 `providers` | Array&lt;string&gt;
 `currency` | string
+`excludeStale` | boolean
 
 ## Example
 
@@ -23,6 +24,7 @@ const example = {
   "marketHashNames": null,
   "providers": null,
   "currency": null,
+  "excludeStale": null,
 } satisfies BatchBidsRequest
 
 console.log(example)

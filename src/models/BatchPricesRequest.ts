@@ -43,6 +43,12 @@ export interface BatchPricesRequest {
      * @memberof BatchPricesRequest
      */
     currency?: string;
+    /**
+     * Leave out quotes for listings that the provider's most recent scan did not include. An item whose only quotes are left out is listed in `items_not_found`.
+     * @type {boolean}
+     * @memberof BatchPricesRequest
+     */
+    excludeStale?: boolean;
 }
 
 /**
@@ -66,6 +72,7 @@ export function BatchPricesRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         'marketHashNames': json['market_hash_names'] == null ? undefined : json['market_hash_names'],
         'providers': json['providers'] == null ? undefined : json['providers'],
         'currency': json['currency'] == null ? undefined : json['currency'],
+        'excludeStale': json['exclude_stale'] == null ? undefined : json['exclude_stale'],
     };
 }
 
@@ -84,6 +91,7 @@ export function BatchPricesRequestToJSONTyped(value?: BatchPricesRequest | null,
         'market_hash_names': value['marketHashNames'],
         'providers': value['providers'],
         'currency': value['currency'],
+        'exclude_stale': value['excludeStale'],
     };
 }
 

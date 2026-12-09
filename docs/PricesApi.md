@@ -94,7 +94,7 @@ example().catch(console.error);
 
 Get Price Candles
 
-Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: &#x60;item_id&#x60; or &#x60;market_hash_name&#x60; (one is required). - Optional filter: &#x60;phase&#x60;. - Time window: &#x60;start&#x60;/&#x60;end&#x60; (ISO 8601) or &#x60;lookback&#x60; (for example &#x60;7d&#x60; or &#x60;7&#x60;). - &#x60;interval&#x60;: &#x60;5m&#x60;, &#x60;1h&#x60;, or &#x60;1d&#x60;. - &#x60;fill&#x60;: Include empty buckets with carry-forward prices when &#x60;true&#x60;. - &#x60;currency&#x60;: Quote currency (default &#x60;USD&#x60;).  Notes: - If &#x60;lookback&#x60; is sent with &#x60;start&#x60; or &#x60;end&#x60;, &#x60;lookback&#x60; takes precedence.   Lookback requests are aligned to completed candle buckets; &#x60;1h&#x60; lookback   windows use a 15-minute freshness buffer before flooring to the hour. - Maximum lookback depends on &#x60;interval&#x60;:   &#x60;5m&#x60; up to 7 days, &#x60;1h&#x60; up to 30 days, &#x60;1d&#x60; up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - &#x60;meta&#x60;: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - &#x60;data&#x60;: Candle buckets in oldest-to-newest order   (&#x60;t&#x60;, &#x60;o&#x60;, &#x60;h&#x60;, &#x60;l&#x60;, &#x60;c&#x60;, &#x60;v&#x60;, &#x60;q&#x60;, &#x60;providers&#x60;).   &#x60;o&#x60;/&#x60;c&#x60; are the best ask prices at the start/end of the bucket, &#x60;l&#x60; is the   lowest ask, &#x60;h&#x60; is the highest ask (capped to reduce the impact of outliers), &#x60;v&#x60;   is the estimated trade volume derived from inventory changes, and &#x60;q&#x60; is the total   active listings at bucket end when available. &#x60;providers.o&#x60;, &#x60;providers.h&#x60;,   &#x60;providers.l&#x60;, and &#x60;providers.c&#x60; identify the provider keys contributing the   returned open/high/low/close values. For &#x60;1d&#x60; requests starting more than 30 days   back, &#x60;v&#x60; uses an alternate volume estimate and &#x60;q&#x60; is &#x60;null&#x60;.  Requirements: - Valid API key with access to &#x60;/v1/prices/candles&#x60;. - &#x60;item_id&#x60; or &#x60;market_hash_name&#x60; is required. - &#x60;start&#x60;/&#x60;end&#x60; must be valid ISO 8601 timestamps.
+Return composite OHLCV candle data for a single item across all providers.  Parameters: - Item filter: &#x60;item_id&#x60; or &#x60;market_hash_name&#x60; (one is required). - Optional filter: &#x60;phase&#x60;. - Time window: &#x60;start&#x60;/&#x60;end&#x60; (ISO 8601) or &#x60;lookback&#x60; (for example &#x60;7d&#x60; or &#x60;7&#x60;). - &#x60;interval&#x60;: &#x60;5m&#x60;, &#x60;1h&#x60;, or &#x60;1d&#x60;. - &#x60;fill&#x60;: Include empty buckets with carry-forward prices when &#x60;true&#x60;. - &#x60;currency&#x60;: Quote currency (default &#x60;USD&#x60;).  Notes: - If &#x60;lookback&#x60; is sent with &#x60;start&#x60; or &#x60;end&#x60;, &#x60;lookback&#x60; takes precedence.   Lookback requests are aligned to completed candle buckets, so the   effective window may end slightly before the current time. - Maximum lookback depends on &#x60;interval&#x60;:   &#x60;5m&#x60; up to 7 days, &#x60;1h&#x60; up to 30 days, &#x60;1d&#x60; up to 365 days. - Free tiers are additionally capped by their tier restrictions and default   to the maximum allowed window when no explicit lookback is supplied.  Response: - &#x60;meta&#x60;: Item, provider scope, interval, phase, currency, and effective query-window   start/end timestamps. - &#x60;data&#x60;: Candle buckets in oldest-to-newest order   (&#x60;t&#x60;, &#x60;o&#x60;, &#x60;h&#x60;, &#x60;l&#x60;, &#x60;c&#x60;, &#x60;v&#x60;, &#x60;q&#x60;, &#x60;providers&#x60;).   All four price legs track one series: the best (lowest) ask available   across marketplaces. &#x60;o&#x60;/&#x60;c&#x60; are that best ask at the start/end of the   bucket, and &#x60;h&#x60;/&#x60;l&#x60; are the highest and lowest values it reached within   the bucket. &#x60;v&#x60; is the estimated trade volume derived from inventory   changes, and &#x60;q&#x60; is the total active listings at bucket end when   available. &#x60;providers.o&#x60;, &#x60;providers.h&#x60;, &#x60;providers.l&#x60;, and &#x60;providers.c&#x60;   identify the marketplace that was the best ask at each of those moments.   For &#x60;1d&#x60; requests starting more than 30 days back, &#x60;v&#x60; is estimated from   a different data source and may not be directly comparable across the   30-day boundary, and &#x60;q&#x60; is &#x60;null&#x60;.  Requirements: - Valid API key with access to &#x60;/v1/prices/candles&#x60;. - &#x60;item_id&#x60; or &#x60;market_hash_name&#x60; is required. - &#x60;start&#x60;/&#x60;end&#x60; must be valid ISO 8601 timestamps.
 
 ### Example
 
@@ -194,7 +194,7 @@ example().catch(console.error);
 
 Get Price History
 
-Return historical price snapshots.  Parameters: - Filters: &#x60;item_id&#x60;, &#x60;market_hash_name&#x60;, &#x60;phase&#x60;, &#x60;provider&#x60; (singular string key). - Time window: &#x60;start&#x60;, &#x60;end&#x60; (ISO 8601). If &#x60;start&#x60; is omitted, the   endpoint defaults to the last 14 days of raw history. - &#x60;currency&#x60;: Quote currency (default &#x60;USD&#x60;). - &#x60;limit&#x60;: Items per page. - &#x60;cursor&#x60;: Opaque cursor from &#x60;next_cursor&#x60; for the next page.  Response: - &#x60;items&#x60;: Historical snapshots ordered newest first. - &#x60;meta&#x60;: Applied filters and time window. - &#x60;pagination&#x60;: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to &#x60;/v1/prices/history&#x60;. - &#x60;start&#x60;/&#x60;end&#x60; must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - &#x60;limit&#x60; is capped by your tier.
+Return historical price snapshots.  Parameters: - Filters: &#x60;item_id&#x60;, &#x60;market_hash_name&#x60;, &#x60;phase&#x60;, &#x60;provider&#x60; (singular string key). - Time window: &#x60;start&#x60;, &#x60;end&#x60; (ISO 8601). If &#x60;start&#x60; is omitted, the   endpoint defaults to the last 14 days of raw history. - &#x60;currency&#x60;: Quote currency (default &#x60;USD&#x60;). - &#x60;limit&#x60;: Items per page. - &#x60;cursor&#x60;: Opaque cursor from &#x60;next_cursor&#x60; for the next page.  Response: - &#x60;items&#x60;: Historical snapshots ordered newest first.   A snapshot is recorded only when the price or quantity changes, so each one applies   until the next one or until its &#x60;delisted_at&#x60;, whichever is earlier. &#x60;delisted_at&#x60; is   recorded since December 2026; most earlier removals are not known. - &#x60;meta&#x60;: Applied filters and time window. - &#x60;pagination&#x60;: Standardized pagination footer with cursor state.  Requirements: - Valid API key with access to &#x60;/v1/prices/history&#x60;. - &#x60;start&#x60;/&#x60;end&#x60; must be valid ISO 8601 timestamps. - Requested time range must be within the endpoint retention window. - &#x60;limit&#x60; is capped by your tier.
 
 ### Example
 
@@ -220,7 +220,7 @@ async function example() {
     marketHashName: marketHashName_example,
     // PhaseName | Filter by phase (e.g., Phase 1, Ruby, Sapphire) (optional)
     phase: ...,
-    // AllProviders | Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` is composite and intentionally has no provider filter. (optional)
+    // AllProviders | Single provider key for provider-scoped historical snapshots. Use repeated `providers` on `/v1/prices` for live snapshot filtering; `/v1/prices/candles` returns composite candles and has no provider filter. (optional)
     provider: ...,
     // Date | ISO 8601 timestamp (optional)
     start: 2013-10-20T19:20:30+01:00,
@@ -230,7 +230,7 @@ async function example() {
     currency: currency_example,
     // number | Maximum number of results to return. Defaults to the effective tier cap. (optional)
     limit: 56,
-    // string | Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek. (optional)
+    // string | Pagination cursor. Use `next_cursor` from the previous response to fetch the next page. (optional)
     cursor: cursor_example,
   } satisfies GetPriceHistoryRequest;
 
@@ -254,12 +254,12 @@ example().catch(console.error);
 | **itemId** | `number` | Filter by item ID | [Optional] [Defaults to `undefined`] |
 | **marketHashName** | `string` | Filter by market hash name | [Optional] [Defaults to `undefined`] |
 | **phase** | `PhaseName` | Filter by phase (e.g., Phase 1, Ruby, Sapphire) | [Optional] [Defaults to `undefined`] [Enum: Phase 1, Phase 2, Phase 3, Phase 4, Sapphire, Ruby, Black Pearl, Emerald] |
-| **provider** | `AllProviders` | Single provider key for provider-scoped historical snapshots. Use repeated &#x60;providers&#x60; on &#x60;/v1/prices&#x60; for live snapshot filtering; &#x60;/v1/prices/candles&#x60; is composite and intentionally has no provider filter. | [Optional] [Defaults to `undefined`] [Enum: avanmarket, buff163, buffmarket, c5, csdeals, csfloat, csgo500, csgoempire, csmoney_m, csmoney_t, cstrade, dmarket, dupefi, ecosteam, gameboost, haloskins, itradegg, lisskins, lootfarm, mannco, marketcsgo, pirateswap, rapidskins, shadowpay, skinbaron, skinflow, skinland, skinout, skinplace, skinport, skinscom, skinsmonkey, skinswap, skinswap_t, skinvault, steam, swapgg, tradeit, waxpeer, whitemarket, youpin] |
+| **provider** | `AllProviders` | Single provider key for provider-scoped historical snapshots. Use repeated &#x60;providers&#x60; on &#x60;/v1/prices&#x60; for live snapshot filtering; &#x60;/v1/prices/candles&#x60; returns composite candles and has no provider filter. | [Optional] [Defaults to `undefined`] [Enum: avanmarket, buff163, buffmarket, c5, csdeals, csfloat, csgo500, csgoempire, csmoney_m, csmoney_t, cstrade, dmarket, dupefi, ecosteam, haloskins, itradegg, lisskins, lootfarm, mannco, marketcsgo, pirateswap, rapidskins, shadowpay, skinbaron, skinflow, skinland, skinout, skinplace, skinport, skinscom, skinsmonkey, skinswap, skinswap_t, skinvault, steam, tradeit, waxpeer, whitemarket, youpin] |
 | **start** | `Date` | ISO 8601 timestamp | [Optional] [Defaults to `undefined`] |
 | **end** | `Date` | ISO 8601 timestamp | [Optional] [Defaults to `undefined`] |
 | **currency** | `string` | Target currency. Any ISO 4217 code supported by &#x60;/v1/fx&#x60; (see &#x60;/v1/fx&#x60; for the full list). Invalid codes return a 422 validation error. | [Optional] [Defaults to `&#39;USD&#39;`] |
 | **limit** | `number` | Maximum number of results to return. Defaults to the effective tier cap. | [Optional] [Defaults to `undefined`] |
-| **cursor** | `string` | Cursor for keyset pagination. Use next_cursor from previous response. When provided, offset is ignored and keyset pagination is used for O(1) seek. | [Optional] [Defaults to `undefined`] |
+| **cursor** | `string` | Pagination cursor. Use &#x60;next_cursor&#x60; from the previous response to fetch the next page. | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -290,11 +290,11 @@ example().catch(console.error);
 
 ## listPrices
 
-> PricesPaginatedResponseMarketItem listPrices(itemId, marketHashName, phase, providers, currency, limit, offset)
+> PricesPaginatedResponseMarketItem listPrices(itemId, marketHashName, phase, providers, currency, limit, offset, excludeStale)
 
 List Prices
 
-Return current lowest ask listings.  Parameters: - &#x60;item_id&#x60;: Exact item ID (recommended when known). - &#x60;market_hash_name&#x60;: Exact market name. - &#x60;phase&#x60;: Optional Doppler phase filter. - &#x60;providers&#x60;: Optional provider-key enum list (repeat &#x60;providers&#x60; to pass multiple values). - &#x60;currency&#x60;: Quote currency for prices (default &#x60;USD&#x60;). - &#x60;limit&#x60;, &#x60;offset&#x60;: Offset pagination controls.  Behavior: - If no filters are provided, returns a broad paginated listing. - If &#x60;market_hash_name&#x60; is Doppler and &#x60;phase&#x60; is omitted, results aggregate across phases per provider. - If &#x60;market_hash_name&#x60; and &#x60;phase&#x60; are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns &#x60;200&#x60; with an empty &#x60;items&#x60; array.  Response: - &#x60;meta&#x60;: Applied filters, requested providers, returned providers, currency. - &#x60;items&#x60;: Per-provider lowest ask entries. - &#x60;pagination&#x60;: &#x60;limit&#x60;, &#x60;offset&#x60;, &#x60;total&#x60;, &#x60;has_next&#x60;, &#x60;has_prev&#x60;.  Requirements: - Valid API key with access to &#x60;/v1/prices&#x60;. - &#x60;limit&#x60; is capped by your tier.
+Return current lowest ask listings.  Parameters: - &#x60;item_id&#x60;: Exact item ID (recommended when known). - &#x60;market_hash_name&#x60;: Exact market name. - &#x60;phase&#x60;: Optional Doppler phase filter. - &#x60;providers&#x60;: Optional provider-key enum list (repeat &#x60;providers&#x60; to pass multiple values). - &#x60;currency&#x60;: Quote currency for prices (default &#x60;USD&#x60;). - &#x60;limit&#x60;, &#x60;offset&#x60;: Offset pagination controls. - &#x60;exclude_stale&#x60;: Leave out listings missing from the provider\&#39;s most recent scan.  Behavior: - If no filters are provided, returns a broad paginated listing. - If &#x60;market_hash_name&#x60; is Doppler and &#x60;phase&#x60; is omitted, results aggregate across phases per provider. - If &#x60;market_hash_name&#x60; and &#x60;phase&#x60; are both provided, only that exact phase is returned. - If the item exists in the catalog but none of the queried providers currently has a   listing, returns &#x60;200&#x60; with an empty &#x60;items&#x60; array. - When listing without &#x60;item_id&#x60; or &#x60;market_hash_name&#x60;, requested providers whose data is   temporarily unavailable are left out and listed in &#x60;meta.unavailable_providers&#x60;; the   request returns &#x60;503&#x60; only when none of them are available.  Response: - &#x60;meta&#x60;: Applied filters, requested providers, returned providers, unavailable providers,   currency. - &#x60;items&#x60;: Per-provider lowest ask entries. - Each item carries &#x60;stale&#x60;: &#x60;true&#x60; when the provider\&#39;s most recent scan did not include the listing. - &#x60;pagination&#x60;: &#x60;limit&#x60;, &#x60;offset&#x60;, &#x60;total&#x60;, &#x60;has_next&#x60;, &#x60;has_prev&#x60;.  Requirements: - Valid API key with access to &#x60;/v1/prices&#x60;. - &#x60;limit&#x60; is capped by your tier.
 
 ### Example
 
@@ -328,6 +328,8 @@ async function example() {
     limit: 56,
     // number | Pagination offset (optional)
     offset: 56,
+    // boolean | Leave out listings that the provider\'s most recent scan did not include. When listing without `item_id` or `market_hash_name`, `pagination.total` still counts them, so a page can contain fewer than `limit` items. (optional)
+    excludeStale: true,
   } satisfies ListPricesRequest;
 
   try {
@@ -354,6 +356,7 @@ example().catch(console.error);
 | **currency** | `string` | Target currency. Any ISO 4217 code supported by &#x60;/v1/fx&#x60; (see &#x60;/v1/fx&#x60; for the full list). Invalid codes return a 422 validation error. | [Optional] [Defaults to `&#39;USD&#39;`] |
 | **limit** | `number` | Results per page. Defaults to the effective tier cap. | [Optional] [Defaults to `undefined`] |
 | **offset** | `number` | Pagination offset | [Optional] [Defaults to `0`] |
+| **excludeStale** | `boolean` | Leave out listings that the provider\&#39;s most recent scan did not include. When listing without &#x60;item_id&#x60; or &#x60;market_hash_name&#x60;, &#x60;pagination.total&#x60; still counts them, so a page can contain fewer than &#x60;limit&#x60; items. | [Optional] [Defaults to `false`] |
 
 ### Return type
 
@@ -384,11 +387,11 @@ example().catch(console.error);
 
 ## streamFullPricesSnapshot
 
-> string streamFullPricesSnapshot(providers)
+> string streamFullPricesSnapshot(providers, excludeStale)
 
 Stream Full Prices Snapshot
 
-Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional &#x60;providers&#x60; filter; omit to stream all providers - fixed USD output - &#x60;lowest_ask&#x60; values are returned in USD minor units - one JSON object per line using the &#x60;MarketItem&#x60; field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
+Return the full live prices snapshot as an NDJSON stream.  Behavior: - pro and quant tiers only - requires an API key (not a session token) - optional &#x60;providers&#x60; filter; omit to stream all providers - if some requested providers are temporarily unavailable, the stream returns the others and names the missing ones in &#x60;X-Snapshot-Unavailable-Providers&#x60;; &#x60;503&#x60; only when none are available - optional &#x60;exclude_stale&#x60; filter leaves out listings the provider\&#39;s most recent scan did not include - fixed USD output - &#x60;lowest_ask&#x60; values are returned in USD minor units - one JSON object per line using the &#x60;MarketItem&#x60; field set - per-API-key rolling 24h quota of successful stream starts (pro: 50, quant: 300, per endpoint) - max 1 concurrent stream per API key for this endpoint (409 otherwise)
 
 ### Example
 
@@ -408,8 +411,10 @@ async function example() {
   const api = new PricesApi(config);
 
   const body = {
-    // Array<AllProviders> (optional)
+    // Array<AllProviders> | Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers=steam&providers=skinport. Omit for all providers. (optional)
     providers: ...,
+    // boolean | Leave out listings that the provider\'s most recent scan did not include. `X-Snapshot-Total` still counts them. (optional)
+    excludeStale: true,
   } satisfies StreamFullPricesSnapshotRequest;
 
   try {
@@ -429,7 +434,8 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **providers** | `Array<AllProviders>` |  | [Optional] |
+| **providers** | `Array<AllProviders>` | Provider keys to include. Repeat the query parameter to pass multiple providers, e.g. providers&#x3D;steam&amp;providers&#x3D;skinport. Omit for all providers. | [Optional] |
+| **excludeStale** | `boolean` | Leave out listings that the provider\&#39;s most recent scan did not include. &#x60;X-Snapshot-Total&#x60; still counts them. | [Optional] [Defaults to `false`] |
 
 ### Return type
 
@@ -448,7 +454,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | NDJSON stream of the full live prices snapshot in USD. |  * X-Snapshot-Timestamp - UTC timestamp when the snapshot stream started. <br>  * X-Snapshot-Currency - Fixed response currency for every streamed row. <br>  * X-Snapshot-Total - Total rows in the stream at start, when known. <br>  * X-RateLimit-Limit - Daily quota of successful stream starts for this endpoint. <br>  * X-RateLimit-Remaining - Remaining stream starts in the rolling 24h window. <br>  * X-RateLimit-Reset - Seconds until the oldest counted start leaves the window. <br>  |
+| **200** | NDJSON stream of the full live prices snapshot in USD. |  * X-Snapshot-Timestamp - UTC timestamp when the snapshot stream started. <br>  * X-Snapshot-Currency - Fixed response currency for every streamed row. <br>  * X-Snapshot-Total - Total rows in the stream at start, when known. <br>  * X-Snapshot-Unavailable-Providers - Comma-separated requested providers whose data is temporarily unavailable, so the stream has no rows for them. Sent only when &#x60;providers&#x60; is set and at least one of them is unavailable. <br>  * X-RateLimit-Limit - Daily quota of successful stream starts for this endpoint. <br>  * X-RateLimit-Remaining - Remaining stream starts in the rolling 24h window. <br>  * X-RateLimit-Reset - Seconds until the oldest counted start leaves the window. <br>  |
 | **401** | Missing or invalid authentication credentials. |  -  |
 | **403** | Bulk snapshot access requires a tier with bulk snapshot capability. |  -  |
 | **429** | Daily bulk stream quota exhausted for this API key. |  * Retry-After - Seconds until this API key may start another prices stream. <br>  * X-RateLimit-Limit - Daily quota of successful stream starts for this endpoint. <br>  * X-RateLimit-Remaining - Remaining stream starts in the rolling 24h window. <br>  * X-RateLimit-Reset - Seconds until the oldest counted start leaves the window. <br>  |

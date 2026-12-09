@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { StickerInfo } from './StickerInfo';
+import type { PlacedStickerInfo } from './PlacedStickerInfo';
 import {
-    StickerInfoFromJSON,
-    StickerInfoFromJSONTyped,
-    StickerInfoToJSON,
-    StickerInfoToJSONTyped,
-} from './StickerInfo';
+    PlacedStickerInfoFromJSON,
+    PlacedStickerInfoFromJSONTyped,
+    PlacedStickerInfoToJSON,
+    PlacedStickerInfoToJSONTyped,
+} from './PlacedStickerInfo';
 import type { CharmInfo } from './CharmInfo';
 import {
     CharmInfoFromJSON,
@@ -65,7 +65,7 @@ export interface PortfolioItemOut {
      */
     quantity: number;
     /**
-     * How the item was added: 'steam' or 'manual'.
+     * How the item was added: 'steam', 'manual', 'csv', or 'extension'.
      * @type {string}
      * @memberof PortfolioItemOut
      */
@@ -76,6 +76,18 @@ export interface PortfolioItemOut {
      * @memberof PortfolioItemOut
      */
     steamAssetid?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof PortfolioItemOut
+     */
+    gcItemId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof PortfolioItemOut
+     */
+    casketId?: string | null;
     /**
      * 
      * @type {number}
@@ -102,10 +114,10 @@ export interface PortfolioItemOut {
     nameTag?: string | null;
     /**
      * 
-     * @type {Array<StickerInfo>}
+     * @type {Array<PlacedStickerInfo>}
      * @memberof PortfolioItemOut
      */
-    stickers?: Array<StickerInfo> | null;
+    stickers?: Array<PlacedStickerInfo> | null;
     /**
      * 
      * @type {Array<CharmInfo>}
@@ -150,11 +162,13 @@ export function PortfolioItemOutFromJSONTyped(json: any, ignoreDiscriminator: bo
         'quantity': json['quantity'],
         'source': json['source'],
         'steamAssetid': json['steam_assetid'] == null ? undefined : json['steam_assetid'],
+        'gcItemId': json['gc_item_id'] == null ? undefined : json['gc_item_id'],
+        'casketId': json['casket_id'] == null ? undefined : json['casket_id'],
         'floatValue': json['float_value'] == null ? undefined : json['float_value'],
         'paintSeed': json['paint_seed'] == null ? undefined : json['paint_seed'],
         'inspectLink': json['inspect_link'] == null ? undefined : json['inspect_link'],
         'nameTag': json['name_tag'] == null ? undefined : json['name_tag'],
-        'stickers': json['stickers'] == null ? undefined : ((json['stickers'] as Array<any>).map(StickerInfoFromJSON)),
+        'stickers': json['stickers'] == null ? undefined : ((json['stickers'] as Array<any>).map(PlacedStickerInfoFromJSON)),
         'charms': json['charms'] == null ? undefined : ((json['charms'] as Array<any>).map(CharmInfoFromJSON)),
         'createdAt': (new Date(json['created_at'])),
     };
@@ -178,11 +192,13 @@ export function PortfolioItemOutToJSONTyped(value?: PortfolioItemOut | null, ign
         'quantity': value['quantity'],
         'source': value['source'],
         'steam_assetid': value['steamAssetid'],
+        'gc_item_id': value['gcItemId'],
+        'casket_id': value['casketId'],
         'float_value': value['floatValue'],
         'paint_seed': value['paintSeed'],
         'inspect_link': value['inspectLink'],
         'name_tag': value['nameTag'],
-        'stickers': value['stickers'] == null ? undefined : ((value['stickers'] as Array<any>).map(StickerInfoToJSON)),
+        'stickers': value['stickers'] == null ? undefined : ((value['stickers'] as Array<any>).map(PlacedStickerInfoToJSON)),
         'charms': value['charms'] == null ? undefined : ((value['charms'] as Array<any>).map(CharmInfoToJSON)),
         'created_at': value['createdAt'].toISOString(),
     };

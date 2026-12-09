@@ -21,6 +21,12 @@ import { mapValues } from '../runtime';
 export interface TransactionCreateRequest {
     /**
      * 
+     * @type {string}
+     * @memberof TransactionCreateRequest
+     */
+    entryId?: string | null;
+    /**
+     * 
      * @type {number}
      * @memberof TransactionCreateRequest
      */
@@ -125,6 +131,7 @@ export function TransactionCreateRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
+        'entryId': json['entry_id'] == null ? undefined : json['entry_id'],
         'itemId': json['item_id'] == null ? undefined : json['item_id'],
         'marketHashName': json['market_hash_name'] == null ? undefined : json['market_hash_name'],
         'phase': json['phase'] == null ? undefined : json['phase'],
@@ -151,6 +158,7 @@ export function TransactionCreateRequestToJSONTyped(value?: TransactionCreateReq
 
     return {
         
+        'entry_id': value['entryId'],
         'item_id': value['itemId'],
         'market_hash_name': value['marketHashName'],
         'phase': value['phase'],

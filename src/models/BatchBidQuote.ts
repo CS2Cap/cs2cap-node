@@ -55,6 +55,12 @@ export interface BatchBidQuote {
      * @memberof BatchBidQuote
      */
     lastUpdated?: Date | null;
+    /**
+     * `true` when the provider's most recent scan did not include this buy order. The bid shown is the last one observed and may no longer be active.
+     * @type {boolean}
+     * @memberof BatchBidQuote
+     */
+    stale?: boolean;
 }
 
 /**
@@ -83,6 +89,7 @@ export function BatchBidQuoteFromJSONTyped(json: any, ignoreDiscriminator: boole
         'numBids': json['num_bids'],
         'timestamp': json['timestamp'] == null ? undefined : (new Date(json['timestamp'])),
         'lastUpdated': json['last_updated'] == null ? undefined : (new Date(json['last_updated'])),
+        'stale': json['stale'] == null ? undefined : json['stale'],
     };
 }
 
@@ -103,6 +110,7 @@ export function BatchBidQuoteToJSONTyped(value?: BatchBidQuote | null, ignoreDis
         'num_bids': value['numBids'],
         'timestamp': value['timestamp'] == null ? value['timestamp'] : value['timestamp'].toISOString(),
         'last_updated': value['lastUpdated'] == null ? value['lastUpdated'] : value['lastUpdated'].toISOString(),
+        'stale': value['stale'],
     };
 }
 

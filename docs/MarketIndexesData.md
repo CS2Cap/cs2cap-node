@@ -17,7 +17,7 @@ import type { MarketIndexesData } from 'cs2cap'
 
 // TODO: Update the object below with actual values
 const example = {
-  "totalMarketcapUsd": null,
+  "totalMarketcapUsd": 1.23,
   "groups": null,
 } satisfies MarketIndexesData
 

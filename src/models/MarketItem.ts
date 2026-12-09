@@ -56,7 +56,7 @@ export interface MarketItem {
      */
     lowestAskDecimal?: string | null;
     /**
-     * Quantity count for this record.
+     * Number of listings available at this provider.
      * @type {number}
      * @memberof MarketItem
      */
@@ -85,6 +85,12 @@ export interface MarketItem {
      * @memberof MarketItem
      */
     lastUpdated?: Date | null;
+    /**
+     * `true` when the provider's most recent scan did not include this listing. The price shown is the last one observed and may no longer be available.
+     * @type {boolean}
+     * @memberof MarketItem
+     */
+    stale?: boolean;
 }
 
 /**
@@ -120,6 +126,7 @@ export function MarketItemFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'url': json['url'] == null ? undefined : json['url'],
         'timestamp': json['timestamp'] == null ? undefined : (new Date(json['timestamp'])),
         'lastUpdated': json['last_updated'] == null ? undefined : (new Date(json['last_updated'])),
+        'stale': json['stale'] == null ? undefined : json['stale'],
     };
 }
 
@@ -145,6 +152,7 @@ export function MarketItemToJSONTyped(value?: MarketItem | null, ignoreDiscrimin
         'url': value['url'],
         'timestamp': value['timestamp'] == null ? value['timestamp'] : value['timestamp'].toISOString(),
         'last_updated': value['lastUpdated'] == null ? value['lastUpdated'] : value['lastUpdated'].toISOString(),
+        'stale': value['stale'],
     };
 }
 

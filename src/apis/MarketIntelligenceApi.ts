@@ -63,7 +63,7 @@ export interface GetDeepPriceHistoryChartRequest {
     providers?: Array<string> | null;
     start?: Date | null;
     end?: Date | null;
-    lookback?: number | null;
+    lookback?: string | null;
     currency?: string;
     includeDefunct?: boolean;
 }
@@ -137,7 +137,7 @@ export class MarketIntelligenceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
+     * Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market - providers with no live prices or bids are left out  Tier: Quant-only.
      * Get Arbitrage Opportunities
      */
     async getArbitrageOpportunitiesRaw(requestParameters: GetArbitrageOpportunitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MarketArbitrageResponse>> {
@@ -148,7 +148,7 @@ export class MarketIntelligenceApi extends runtime.BaseAPI {
     }
 
     /**
-     * Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
+     * Scan providers for cross-market arbitrage opportunities.  Filters: - `min_spread_pct` - `providers_buy` and `providers_sell` (sell-side limited to buy-order providers) - offset pagination via `offset`  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market - providers with no live prices or bids are left out  Tier: Quant-only.
      * Get Arbitrage Opportunities
      */
     async getArbitrageOpportunities(requestParameters: GetArbitrageOpportunitiesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MarketArbitrageResponse> {

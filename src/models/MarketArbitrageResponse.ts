@@ -54,7 +54,7 @@ export interface MarketArbitrageResponse {
      */
     data: MarketArbitrageData;
     /**
-     * Cursor pagination metadata.
+     * Offset pagination metadata.
      * @type {PaginationMeta}
      * @memberof MarketArbitrageResponse
      */

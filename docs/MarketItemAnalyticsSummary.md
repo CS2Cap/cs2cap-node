@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `providerCount` | number
 `bestAskUsd` | string
+`referencePriceUsd` | string
 `bestBidUsd` | string
 `avgSpreadPct` | number
 `totalVolume24h` | number
@@ -18,6 +19,7 @@ Name | Type
 `marketcap` | string
 `priceRate24h` | number
 `priceDiff24h` | string
+`priceChangeConfirmed24h` | boolean
 `priceRate7d` | number
 `priceDiff7d` | string
 `priceRate30d` | number
@@ -42,20 +44,22 @@ import type { MarketItemAnalyticsSummary } from 'cs2cap'
 // TODO: Update the object below with actual values
 const example = {
   "providerCount": null,
-  "bestAskUsd": null,
-  "bestBidUsd": null,
+  "bestAskUsd": 1.23,
+  "referencePriceUsd": 1.23,
+  "bestBidUsd": 1.23,
   "avgSpreadPct": null,
   "totalVolume24h": null,
   "liquidity": null,
   "supply": null,
   "rank": null,
-  "marketcap": null,
+  "marketcap": 1.23,
   "priceRate24h": null,
-  "priceDiff24h": null,
+  "priceDiff24h": 1.23,
+  "priceChangeConfirmed24h": null,
   "priceRate7d": null,
-  "priceDiff7d": null,
+  "priceDiff7d": 1.23,
   "priceRate30d": null,
-  "priceDiff30d": null,
+  "priceDiff30d": 1.23,
   "sales1d": null,
   "sales7d": null,
   "sales30d": null,

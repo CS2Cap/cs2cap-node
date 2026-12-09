@@ -46,7 +46,7 @@ export interface MarketItemsSnapshotItem {
      */
     phase?: string | null;
     /**
-     * Summary value.
+     * Item-level market summary.
      * @type {MarketItemAnalyticsSummary}
      * @memberof MarketItemsSnapshotItem
      */

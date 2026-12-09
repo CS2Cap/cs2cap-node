@@ -26,7 +26,7 @@ export interface FXRatesResponse {
      */
     timestamp?: Date | null;
     /**
-     * Rates value.
+     * Map of ISO 4217 currency code to units of that currency per 1 USD.
      * @type {{ [key: string]: number; }}
      * @memberof FXRatesResponse
      */

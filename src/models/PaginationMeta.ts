@@ -32,7 +32,7 @@ export interface PaginationMeta {
      */
     offset: number;
     /**
-     * Total items available. Cursor-based endpoints may return `-1` when the total count is intentionally skipped for performance.
+     * Total items available. Cursor-based endpoints may return `-1` when no total count is computed.
      * @type {number}
      * @memberof PaginationMeta
      */

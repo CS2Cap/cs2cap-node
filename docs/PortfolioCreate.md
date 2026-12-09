@@ -8,6 +8,8 @@ Request body for POST /v1/portfolio.
 Name | Type
 ------------ | -------------
 `name` | string
+`iconShape` | string
+`iconColor` | number
 
 ## Example
 
@@ -17,6 +19,8 @@ import type { PortfolioCreate } from 'cs2cap'
 // TODO: Update the object below with actual values
 const example = {
   "name": null,
+  "iconShape": null,
+  "iconColor": null,
 } satisfies PortfolioCreate
 
 console.log(example)

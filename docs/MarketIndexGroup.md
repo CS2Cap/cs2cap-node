@@ -21,7 +21,7 @@ import type { MarketIndexGroup } from 'cs2cap'
 // TODO: Update the object below with actual values
 const example = {
   "group": null,
-  "marketcapUsd": null,
+  "marketcapUsd": 1.23,
   "itemCount": null,
   "includedCount": null,
   "excludedCount": null,

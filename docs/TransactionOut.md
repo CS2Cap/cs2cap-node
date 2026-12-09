@@ -19,6 +19,7 @@ Name | Type
 `marketplace` | string
 `date` | Date
 `note` | string
+`entryId` | string
 `currency` | string
 `createdAt` | Date
 `updatedAt` | Date
@@ -42,6 +43,7 @@ const example = {
   "marketplace": null,
   "date": null,
   "note": null,
+  "entryId": null,
   "currency": null,
   "createdAt": null,
   "updatedAt": null,

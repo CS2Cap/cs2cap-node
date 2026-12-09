@@ -31,11 +31,11 @@ const example = {
   "phase": null,
   "buyProvider": null,
   "sellProvider": null,
-  "buyPriceUsd": null,
-  "sellPriceUsd": null,
+  "buyPriceUsd": 1.23,
+  "sellPriceUsd": 1.23,
   "grossSpreadPct": null,
-  "estimatedFeesUsd": null,
-  "netProfitUsd": null,
+  "estimatedFeesUsd": 1.23,
+  "netProfitUsd": 1.23,
   "lastUpdated": null,
 } satisfies MarketArbitrageItem
 

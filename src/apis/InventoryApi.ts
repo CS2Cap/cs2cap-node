@@ -16,12 +16,15 @@
 import * as runtime from '../runtime';
 import type {
   ErrorResponse,
+  SteamInventoryLookupResponse,
   SteamInventoryResponse,
   ValidationErrorResponse,
 } from '../models/index';
 import {
     ErrorResponseFromJSON,
     ErrorResponseToJSON,
+    SteamInventoryLookupResponseFromJSON,
+    SteamInventoryLookupResponseToJSON,
     SteamInventoryResponseFromJSON,
     SteamInventoryResponseToJSON,
     ValidationErrorResponseFromJSON,
@@ -123,21 +126,21 @@ export class InventoryApi extends runtime.BaseAPI {
     }
 
     /**
-     * Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Vanity URL resolution requires a Steam Web API key to be configured. No data is persisted.
+     * Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Includes a profile summary (persona name, avatar) when available. No data is persisted.
      * Get Steam Inventory by Steam ID
      */
-    async getSteamInventoryBySteamIdRaw(requestParameters: GetSteamInventoryBySteamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SteamInventoryResponse>> {
+    async getSteamInventoryBySteamIdRaw(requestParameters: GetSteamInventoryBySteamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SteamInventoryLookupResponse>> {
         const requestOptions = await this.getSteamInventoryBySteamIdRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SteamInventoryResponseFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SteamInventoryLookupResponseFromJSON(jsonValue));
     }
 
     /**
-     * Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Vanity URL resolution requires a Steam Web API key to be configured. No data is persisted.
+     * Fetch the CS2 inventory for any Steam account by Steam64ID or vanity URL. Accepts a 17-digit Steam64ID (e.g. `76561197964243909`) or a custom URL name (e.g. `dadscap`). Includes a profile summary (persona name, avatar) when available. No data is persisted.
      * Get Steam Inventory by Steam ID
      */
-    async getSteamInventoryBySteamId(requestParameters: GetSteamInventoryBySteamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SteamInventoryResponse> {
+    async getSteamInventoryBySteamId(requestParameters: GetSteamInventoryBySteamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SteamInventoryLookupResponse> {
         const response = await this.getSteamInventoryBySteamIdRaw(requestParameters, initOverrides);
         return await response.value();
     }

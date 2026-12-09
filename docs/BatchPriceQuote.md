@@ -13,6 +13,7 @@ Name | Type
 `quantity` | number
 `timestamp` | Date
 `lastUpdated` | Date
+`stale` | boolean
 
 ## Example
 
@@ -23,10 +24,11 @@ import type { BatchPriceQuote } from 'cs2cap'
 const example = {
   "provider": null,
   "lowestAsk": null,
-  "lowestAskDecimal": null,
+  "lowestAskDecimal": 1.23,
   "quantity": null,
   "timestamp": null,
   "lastUpdated": null,
+  "stale": null,
 } satisfies BatchPriceQuote
 
 console.log(example)

@@ -44,7 +44,7 @@ export interface PriceSnapshot {
      */
     provider: string;
     /**
-     * Time value.
+     * ISO 8601 UTC timestamp of the price observation.
      * @type {Date}
      * @memberof PriceSnapshot
      */
@@ -62,11 +62,17 @@ export interface PriceSnapshot {
      */
     currency: string;
     /**
-     * Quantity value.
+     * Number of listings available at this observation.
      * @type {number}
      * @memberof PriceSnapshot
      */
     quantity: number;
+    /**
+     * 
+     * @type {Date}
+     * @memberof PriceSnapshot
+     */
+    delistedAt?: Date | null;
 }
 
 /**
@@ -101,6 +107,7 @@ export function PriceSnapshotFromJSONTyped(json: any, ignoreDiscriminator: boole
         'price': json['price'],
         'currency': json['currency'],
         'quantity': json['quantity'],
+        'delistedAt': json['delisted_at'] == null ? undefined : (new Date(json['delisted_at'])),
     };
 }
 
@@ -123,6 +130,7 @@ export function PriceSnapshotToJSONTyped(value?: PriceSnapshot | null, ignoreDis
         'price': value['price'],
         'currency': value['currency'],
         'quantity': value['quantity'],
+        'delisted_at': value['delistedAt'] == null ? value['delistedAt'] : value['delistedAt'].toISOString(),
     };
 }
 

@@ -19,7 +19,7 @@ All URIs are relative to *https://api.cs2c.app*
 
 Get Arbitrage Opportunities
 
-Scan providers for cross-market arbitrage opportunities.  Filters: - &#x60;min_spread_pct&#x60; - &#x60;providers_buy&#x60; and &#x60;providers_sell&#x60; (sell-side limited to buy-order providers) - offset pagination via &#x60;offset&#x60;  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market  Tier: Quant-only.
+Scan providers for cross-market arbitrage opportunities.  Filters: - &#x60;min_spread_pct&#x60; - &#x60;providers_buy&#x60; and &#x60;providers_sell&#x60; (sell-side limited to buy-order providers) - offset pagination via &#x60;offset&#x60;  Response: - opportunities ranked by estimated net profit in USD with buy-side and sell-side provider context - pagination total reflects every matching item across the market - providers with no live prices or bids are left out  Tier: Quant-only.
 
 ### Example
 
@@ -39,7 +39,7 @@ async function example() {
   const api = new MarketIntelligenceApi(config);
 
   const body = {
-    // number | Maximum number of results to return. Defaults to the effective tier cap. (optional)
+    // number | Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap. (optional)
     limit: 56,
     // number | Requested offset into the ranked opportunity list. (optional)
     offset: 56,
@@ -68,7 +68,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **limit** | `number` | Maximum number of results to return. Defaults to the effective tier cap. | [Optional] [Defaults to `undefined`] |
+| **limit** | `number` | Maximum number of results to return. Defaults to the effective tier cap; values above the tier cap or 100 are lowered to that cap. | [Optional] [Defaults to `undefined`] |
 | **offset** | `number` | Requested offset into the ranked opportunity list. | [Optional] [Defaults to `0`] |
 | **minSpreadPct** | `number` | Minimum gross spread percentage between buy and sell prices. | [Optional] [Defaults to `1.0`] |
 | **providersBuy** | `Array<AllProviders>` | Buy-side provider key enum filters (plural parameter). Repeat &#x60;providers_buy&#x60; to pass multiple values. | [Optional] |
@@ -96,8 +96,8 @@ example().catch(console.error);
 | **403** | Analytics tier required to access this endpoint. |  -  |
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
-| **400** | Invalid cursor or unsupported cursor parameter. |  -  |
-| **503** | FX rates or analytics database capacity are temporarily unavailable. |  -  |
+| **400** | The removed &#x60;cursor&#x60; parameter was supplied; use &#x60;offset&#x60;. |  -  |
+| **503** | FX rates, live market data, or analytics database capacity are temporarily unavailable. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -138,8 +138,8 @@ async function example() {
     start: 2013-10-20T19:20:30+01:00,
     // Date | ISO 8601 UTC end of the window. (optional)
     end: 2013-10-20T19:20:30+01:00,
-    // number | Window length in days; overrides start. (optional)
-    lookback: 56,
+    // string | Duration window such as `7d` or `30`; overrides start. (optional)
+    lookback: lookback_example,
     // string | Target currency for returned prices. Default: USD. (optional)
     currency: currency_example,
     // boolean | Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false. (optional)
@@ -168,7 +168,7 @@ example().catch(console.error);
 | **providers** | `Array<string>` | Provider key(s). Repeatable. Omit for all providers with data. | [Optional] |
 | **start** | `Date` | ISO 8601 UTC start of the window. | [Optional] [Defaults to `undefined`] |
 | **end** | `Date` | ISO 8601 UTC end of the window. | [Optional] [Defaults to `undefined`] |
-| **lookback** | `number` | Window length in days; overrides start. | [Optional] [Defaults to `undefined`] |
+| **lookback** | `string` | Duration window such as &#x60;7d&#x60; or &#x60;30&#x60;; overrides start. | [Optional] [Defaults to `undefined`] |
 | **currency** | `string` | Target currency for returned prices. Default: USD. | [Optional] [Defaults to `&#39;USD&#39;`] |
 | **includeDefunct** | `boolean` | Include providers that have shut down but still have historical data (e.g. GamerPay, BitSkins). Defaults to false. | [Optional] [Defaults to `false`] |
 
@@ -284,6 +284,7 @@ example().catch(console.error);
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Insufficient candle data for indicator computation |  -  |
 | **400** | Invalid parameters |  -  |
+| **404** | Item not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -360,6 +361,7 @@ example().catch(console.error);
 | **429** | Rate limit exceeded (burst or monthly quota). |  * Retry-After - Seconds to wait before retrying when present. <br>  * X-RateLimit-Tier - Authenticated caller tier code. <br>  * X-RateLimit-Limit - Request limit for the rate-limit window that was exceeded. <br>  * X-RateLimit-Remaining - Remaining requests in the rate-limit window that was exceeded. <br>  * X-RateLimit-Reset - Seconds until the rate-limit window resets. <br>  |
 | **422** | Request validation failed. The detail list contains field-specific validation errors. |  * X-RateLimit-Tier - Authenticated caller tier code when available. <br>  |
 | **404** | No analytics data exists for the provided item_id. |  -  |
+| **503** | The item summary is still warming; retry shortly. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

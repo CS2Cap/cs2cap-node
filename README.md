@@ -27,10 +27,6 @@ import { Configuration, ItemsApi } from "cs2cap";
 
 const accessToken = process.env.CS2C_API_KEY;
 
-if (!accessToken) {
-  throw new Error("Set CS2C_API_KEY before running this example.");
-}
-
 const api = new ItemsApi(new Configuration({ accessToken }));
 const response = await api.listItems({ q: "AK-47", rarityName: "Covert", limit: 5 });
 
@@ -61,8 +57,8 @@ connection. The feed has no replay buffer, so re-fetch current state from `/pric
 ## Documentation
 
 Full endpoint reference, guides, and tier details are at
-[docs.cs2cap.com](https://docs.cs2cap.com). See the
-[changelog](https://docs.cs2cap.com/changelog) for API and SDK updates.
+[cs2cap.com/docs](https://cs2cap.com/docs). See the
+[changelog](https://cs2cap.com/docs/changelog) for API and SDK updates.
 
 ## About this package
 
